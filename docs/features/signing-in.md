@@ -43,4 +43,4 @@ A HeadVroom session lasts seven days at most. After that you sign in again.
 
 ## API keys and agent connections
 
-API keys and agent connections (ChatGPT, Gemini, Claude) are not sessions. Signing out does not end them, and they work the same whichever way you sign in. Manage them under your avatar, in Settings.
+API keys and agent connections (ChatGPT, Gemini) are not sessions. Signing out does not end them, and they work the same whichever way you sign in. Manage them under your avatar, in Settings.
