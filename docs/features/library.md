@@ -89,7 +89,7 @@ When you remove or replace an uploaded picture, or delete its graph, the file is
 
 Click the **star** on a card or a List row, or right-click it → **Add to Favorites**. The **Favorites** tab in the bar shows only those, with its count beside **All**. Favorites are saved to your account, so they are the same in every browser and on every device.
 
-There is no **Shared with me** view yet: HeadVroom has no sharing between accounts, and that view comes when sharing does.
+There is no **Shared with me** view on headvroom.com yet: it has no sharing between accounts. Sharing a graph with another person exists only where HeadVroom signs you in with your Onreb account; see [Sharing with people](./sharing-with-people.md).
 
 ## Cards
 

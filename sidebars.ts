@@ -18,6 +18,7 @@ const sidebars: SidebarsConfig = {
       collapsed: false,
       items: [
         'features/signing-in',
+        'features/sharing-with-people',
         'features/nodes-connections',
         'features/navigation',
         'features/library',
