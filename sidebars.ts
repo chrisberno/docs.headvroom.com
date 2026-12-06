@@ -17,6 +17,7 @@ const sidebars: SidebarsConfig = {
       label: 'Features',
       collapsed: false,
       items: [
+        'features/signing-in',
         'features/nodes-connections',
         'features/navigation',
         'features/library',
