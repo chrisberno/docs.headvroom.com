@@ -7,18 +7,16 @@ sidebar_position: 1
 
 Get up and running with Headvroom in 5 minutes.
 
-## Sign Up / Log In
+## Sign In
 
-Headvroom uses **Magic Link authentication** - no passwords to remember.
+HeadVroom signs you in with your **Onreb account**: no password of its own.
 
-1. Go to [headvroom.com](https://headvroom.com)
-2. Enter your email address
-3. Click **Send Magic Link**
-4. Check your inbox (check spam if needed)
-5. Click the link in the email
-6. You're in
+1. Go to [headvroom.com](https://headvroom.com). You are taken to the Onreb Gateway.
+2. Enter your email address.
+3. Enter the six-digit code Onreb emails you.
+4. You come back to HeadVroom, signed in.
 
-Sessions persist automatically. Close the browser, come back later - you'll still be logged in.
+A session lasts up to seven days. Details, and what to do if HeadVroom says your account does not have it: [Signing in](features/signing-in).
 
 ---
 
@@ -28,26 +26,25 @@ When you log in, you land on the **[Library](features/library)**: every graph yo
 
 ### Create Your First Node
 
-1. Click the **+ Add Node** button in the toolbar (top-right)
-2. Enter a title (required)
-3. Optionally select an icon (Home, Folder, Bookmark, or Idea)
-4. Optionally choose a color
-5. Click **Create Node** or press Enter
+A new graph opens on its **stem node**, the first node of the graph.
 
-Your node appears on the canvas.
+1. Press `/` (or click the **Search/Create** box at the top left)
+2. Type a name for the new node
+3. Click **Create Child**
 
-### Create a Second Node
+The new node is made under the stem. Click it to go to it.
 
-Repeat the process. Now you have two nodes.
+### Connect Two Nodes
 
-### Connect Them
+Every node has a small **gate** on each side. Drag from a gate of one node and let go over another:
 
-1. Click the **Connect** button in the toolbar (enables connection mode)
-2. Hover over your first node - you'll see connection handles (circles on edges)
-3. Click and drag from a handle to your second node's handle
-4. Release to create the connection
+- from the **bottom** gate, the other node becomes its **child**
+- from the **top** gate, its **parent**
+- from a **side** gate, a **lateral** link
 
-You now have a mini graph. Click either node to focus it and see its connections.
+Let go on empty canvas instead and HeadVroom makes a new node there, already linked. More in [Nodes & Connections](features/nodes-connections).
+
+The **Info Panel** on the right shows the node you are on: its notes, links, files and more. Press `i` to hide or show it. See [Info Panel](features/info-panel).
 
 ---
 
@@ -55,23 +52,23 @@ You now have a mini graph. Click either node to focus it and see its connections
 
 | Action | How |
 |--------|-----|
-| **Focus a node** | Click it |
+| **Go to a node** | Click it |
 | **Pan the canvas** | Click and drag on empty space |
-| **Zoom** | Scroll wheel or pinch |
+| **Zoom** | Pinch, or the zoom controls |
 | **See where you have been** | The trail along the bottom edge |
 | **Go back** | Click a chip in the trail, or **←** / **Alt+←** |
 | **Find a node** | Press `/` and type in the Search/Create box |
 
 More in [Navigation](./features/navigation.md).
 
-The **minimap** (bottom-right) shows your current viewport within the full graph.
+The zoom controls and the **Node Radar** (a minimap) appear when you move the pointer to the bottom-left and bottom-right corners. Press `M` to keep them shown.
 
 ---
 
 ## Editing Nodes
 
-### Edit Title
-Double-click any node's title to edit it inline. Press Enter to save, Escape to cancel.
+### Rename a Node
+Right-click the node and choose **Rename**, or click its title at the top of the Info Panel. Press Enter to save, Escape to cancel.
 
 ### Delete a Node
 1. Right-click the node
@@ -91,16 +88,22 @@ To bring it back, use **Restore link** in [History](./features/history).
 
 | Key | Action |
 |-----|--------|
-| `Delete` | Delete selected node/edge |
-| `Escape` | Close panel, exit mode, cancel edit |
-| `Enter` | Save inline edit |
-| `Double-click` | Edit node title |
+| `/` | Go to the Search/Create box |
+| `i` | Show or hide the Info Panel |
+| `M` | Keep the zoom controls and Node Radar shown |
+| `Alt+←` / `Alt+→` | Back / Forward |
+| `Escape` | Close one thing: the search list, the Help/Settings panel, then the Info Panel |
+| `Enter` | Save a rename |
+
+There is no Delete key shortcut: delete from the right-click menu.
 
 ---
 
 ## Next Steps
 
 - **[Nodes & Connections](/features/nodes-connections)** - Deep dive into graph operations
+- **[Info Panel](/features/info-panel)** - Notes, links, files and the lock from agents
 - **[Notes](/features/notes)** - Add rich text notes to nodes
-- **[Google Drive Integration](/features/integrations/google-drive)** - Connect your cloud folders
+- **[Google Drive Integration](/integrations/google-drive)** - Connect your cloud folders
+- **[Connect an agent](/integrations/mcp/connect-an-agent)** - Let ChatGPT, Gemini, Claude Code or your own bot work in your graphs
 - **[Themes & Layouts](/features/themes-layouts)** - Customize the look and feel

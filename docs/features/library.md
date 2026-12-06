@@ -89,7 +89,7 @@ When you remove or replace an uploaded picture, or delete its graph, the file is
 
 Click the **star** on a card or a List row, or right-click it → **Add to Favorites**. The **Favorites** tab in the bar shows only those, with its count beside **All**. Favorites are saved to your account, so they are the same in every browser and on every device.
 
-There is no **Shared with me** view on headvroom.com yet: it has no sharing between accounts. Sharing a graph with another person exists only where HeadVroom signs you in with your Onreb account; see [Sharing with people](./sharing-with-people.md).
+Graphs other people shared with you are under **Shared with me**, beside **All** and **Favorites**. See [Sharing with people](./sharing-with-people.md#graphs-shared-with-you).
 
 ## Cards
 
@@ -129,4 +129,5 @@ Right-click a card, or click its **⋮**. A row in the List view has the same me
 | Move to folder… | Files the graph in a folder, makes a new folder for it, or takes it back out: see [Folders](#folders) |
 | Change picture… | Uploads a picture, picks a colour and icon, or removes the picture: see [Pictures](#pictures) |
 | Move to graph… | Moves the whole graph under a node of another graph: see [Move to graph](move-to-graph) |
+| Share… | Shares the graph with people: see [Sharing with people](./sharing-with-people.md) |
 | Delete | Deletes the graph with its nodes and links, after asking |

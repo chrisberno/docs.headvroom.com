@@ -40,11 +40,12 @@ Your AI remembers your context because it can read it directly from Headvroom.
 
 ### Quick Setup
 
-1. **Generate an API key** in Headvroom Settings
-2. **Add the configuration** to your AI tool (Claude, Cursor, etc.)
-3. **Start chatting** with full context access
+HeadVroom's MCP server is on the web at `https://headvroom.com/api/mcp`. There are two ways in:
 
-See the [Setup Guide](/integrations/mcp/setup) for step-by-step instructions with screenshots.
+- **API key:** generate one in **Settings → API Keys**, limited to the brains you pick and, if you like, read-only. For Claude Code, Codex, bots and scripts.
+- **Connected app:** ChatGPT and the Gemini web app sign in by themselves; you approve them on HeadVroom's consent page and tick the brains they may reach.
+
+Step by step: **[Connect an agent](/integrations/mcp/connect-an-agent)**. For the older local package used by Claude Code and Claude Desktop, see the [Setup Guide](/integrations/mcp/setup).
 
 ### Example Prompts to Try
 
@@ -57,17 +58,24 @@ Once connected, try asking your AI:
 
 ### What It Can Change
 
-Your AI can also write, through `POST /api/mcp/write` with the same API key:
+With a door that may change things, your AI can also:
 
-- **Nodes:** `create_node`, `update_node` (also sets tags and a type in `metadata`), `delete_node`
-- **Links:** `create_edge` (optional `label` names the link), `update_edge` (set or clear a link's name), `delete_edge`
-- **Graphs:** `create_graph`
+- **Nodes:** create, update (also tags and a type in `metadata`) and delete nodes
+- **Links:** create links (an optional `label` names the link) and delete them
+- **Graphs:** create a graph (not with a key limited to selected brains)
+- **Files:** attach a file to a node (up to 3 MB directly, 50 MB through an upload) or remove one
+- **GitHub:** link a repository to a node, change its branch, unlink it
+- **Google Drive:** list, read and save files in a node's connected folder, only where you ticked **Let agents use this folder**
 
-Every change is recorded in history with the key that made it. See [Types & Tags](/features/types-tags#through-mcp) for link names.
+Every change is recorded in [History](/features/history) under the key's or app's name. Naming an existing link (`update_edge`) works through `POST /api/mcp/write`; see [Types & Tags](/features/types-tags#through-mcp).
 
-### What It Can't Do
+### What Stops It
 
-Link GitHub repos, upload files, or sign in: those need the browser.
+- A door reaches only the brains you chose, and only graphs you own (never a graph shared with you).
+- A read-only door is refused every change.
+- **Lock from agents** on a node (in the [Info Panel](/features/info-panel#lock-from-agents)) stops every key and app from changing it.
+
+The fences in full: [Connect an agent → The fences](/integrations/mcp/connect-an-agent#the-fences).
 
 </TabItem>
 <TabItem value="developers" label="Developers">
@@ -105,7 +113,7 @@ No global installation required—`npx` handles versioning automatically.
 | `HEADVROOM_API_KEY` | Yes | API key from Headvroom Settings |
 | `HEADVROOM_API_URL` | No | Override API endpoint (default: `https://headvroom.com/api`) |
 
-**Transport:** stdio (standard input/output)
+**Transport:** stdio (standard input/output) for this local package. The web server at `https://headvroom.com/api/mcp` speaks Streamable HTTP with `Authorization: Bearer hv_…` or an OAuth sign-in, and has more tools (read tools, files, GitHub, Google Drive): see [Connect an agent](/integrations/mcp/connect-an-agent).
 
 ### API Key Management
 
@@ -168,7 +176,8 @@ Common error codes:
 
 ### Security Considerations
 
-- API keys grant **full read access** to user's graphs
+- A key or connected app reaches only the brains chosen when it was granted (**All brains** or **Selected brains only**), read-only or read and change; this is fixed when the key is generated
+- Keys and connected apps never reach a graph shared with their owner; only graphs the owner owns
 - All connections use **HTTPS** exclusively
 - Keys should be stored in environment variables, never committed to code
 - Recommend **separate keys per tool** for granular revocation

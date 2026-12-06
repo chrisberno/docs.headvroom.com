@@ -19,16 +19,34 @@ Connect your Google Drive to access files directly from your knowledge graph.
 
 ### How It Works
 
-1. **Click a node** to open the InfoPanel
-2. **Scroll to Google Drive section**
-3. **Click "Connect Google Drive"**
-4. **Authorize with Google** (one-time per session)
+1. **Click a node** and open the **Integrations** tab of the [Info Panel](/features/info-panel) (only on graphs you own)
+2. **Choose Google Drive** in the dropdown at the top of the tab
+3. **Click "Connect Google Drive for folder sync"**
+4. **Authorize with Google**
 5. **Select a folder** from the picker
 6. **Folder contents appear** in the node
 
 ### What You Can Do
 
-You can browse files and subfolders, click files to open in Google (Docs, Sheets, etc.), see recent activity in connected folders, and connect different folders to different nodes.
+You can browse files and subfolders, click files to open in Google (Docs, Sheets, etc.), see recent activity in connected folders, and connect different folders to different nodes. The folder's header has **Refresh folder contents** and **Disconnect folder**.
+
+### Let agents use this folder
+
+An AI agent connected to HeadVroom (see [Connect an agent](/integrations/mcp/connect-an-agent)) can work in a node's Drive folder, but only when you allow it for that folder:
+
+1. Connect a folder to the node as above.
+2. Tick **Let agents use this folder**: *Agents with a key that reaches this brain can read every file in this folder and add files. They cannot change or delete files you made.*
+3. Optionally click **Test agent access**. It saves a small file in the folder, reads it back, overwrites it and deletes it, and lists each step as PASS or FAIL.
+
+What to know:
+
+- **Off by default** for every folder, and off again when a folder is disconnected or replaced. No agent can turn it on; only you can, here.
+- An agent reaches the folder only if its key or app reaches the node's brain, and only files inside that folder.
+- Agents can save new files (up to 3 MB) and overwrite only files HeadVroom created. They can never change or delete a file you made, and there is no delete.
+- Files agents save do not show in HeadVroom [History](/features/history); the file's description in Drive names the key that saved it.
+- **Reconnect Google Drive:** a connection made before agents could use Drive shows this button. Agents cannot use Drive through it until you reconnect.
+
+HeadVroom asks Google to read your Drive and to manage only the files HeadVroom itself creates, so nothing it does can change or delete a file you made.
 
 ### Requirements
 
@@ -140,12 +158,16 @@ The flow works as follows: User clicks "Connect Google Drive", frontend redirect
 ### Scopes Used
 
 ```typescript
-const GOOGLE_OAUTH_SCOPES = [
+// lib/google-drive-scopes.ts
+export const GOOGLE_OAUTH_SCOPES = [
   'openid',
   'email',
-  'https://www.googleapis.com/auth/drive.metadata.readonly',
-].join(' ')
+  'https://www.googleapis.com/auth/drive.readonly',
+  'https://www.googleapis.com/auth/drive.file',
+]
 ```
+
+`drive.readonly` lets HeadVroom (and agents, inside the per-folder fence) read files; `drive.file` lets it write only files it created. A sign-in made with the older `drive.metadata.readonly` scope still lists folders in the app, and answers agents with `GOOGLE_DRIVE_RECONNECT_REQUIRED` until the person reconnects.
 
 ### Google Workspace Considerations
 
@@ -158,7 +180,7 @@ When deploying for organizations using Google Workspace:
 | Info | Where to Find |
 |------|---------------|
 | Client ID | Google Cloud Console → Credentials → OAuth Client |
-| Required Scopes | `openid`, `email`, `drive.metadata.readonly` |
+| Required Scopes | `openid`, `email`, `drive.readonly`, `drive.file` |
 | App Name | Your OAuth consent screen app name |
 
 **Admin Console Path:**
@@ -287,7 +309,8 @@ If the target user has a Google Workspace account:
 # 4. Admin approves these scopes:
 #    - openid
 #    - email
-#    - drive.metadata.readonly
+#    - drive.readonly
+#    - drive.file
 
 # 5. User disconnects Google Drive in Headvroom
 
