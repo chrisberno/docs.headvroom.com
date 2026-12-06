@@ -6,7 +6,7 @@ sidebar_position: 2
 # Signing in
 
 :::note Where this applies
-HeadVroom is moving its sign-in to **Onreb accounts**. **headvroom.com has not moved yet**: it signs you in the way it always has, and nothing on this page changes that. This page describes the new way, which is being tested on a separate build first. It will say so here on the day headvroom.com moves.
+Since 6 December 2026, headvroom.com signs you in with your **Onreb account**. If you used HeadVroom before then, your graphs come with you the first time you sign in this way, as long as you use the same email address. For now a new Onreb account needs an invitation.
 :::
 
 ## Signing in with your Onreb account

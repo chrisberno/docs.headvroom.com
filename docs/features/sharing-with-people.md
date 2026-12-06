@@ -5,7 +5,7 @@ sidebar_label: Sharing with people
 # Sharing with people
 
 :::note Where this applies
-Sharing a graph with another person exists **only where HeadVroom signs you in with your Onreb account** (see [Signing in](./signing-in.md)). **headvroom.com has not moved to that sign-in yet, so it has no sharing with people**: no Share dialog, no "Shared with me", nothing on this page. It is being tested on a separate build first. On that test build, sharing may also be limited to a short list of addresses; anyone else gets the "They need a HeadVroom account first" message.
+You share a graph with another person through your **Onreb account**. headvroom.com has used Onreb sign-in since 6 December 2026 (see [Signing in](./signing-in.md)). For now, sharing works only with a short list of invited addresses. Anyone else gets the message "They need a HeadVroom account first".
 
 A **public link** and **node embeds** are a different thing and work everywhere: see [Embedding & Sharing](./embedding-sharing.md).
 :::
@@ -77,6 +77,8 @@ Choose **Leave** from the card's menu. The graph leaves your library and you can
 ## It is not live
 
 You do not see other people's changes as they type. A shared graph brings itself up to date about **every 30 seconds** while its window is in front, and at once when you come back to the window. What you are typing is never replaced by that.
+
+If the owner changes your role while you have the graph open, your page may keep showing the old role until you reload it. The new role still applies straight away: once you are moved to **Can view**, HeadVroom refuses any change you try to save.
 
 If someone saved a node after you opened it and you then save your own change to the same node, HeadVroom does not save yours over theirs. It says **"Changed by … a moment ago"** and offers:
 
