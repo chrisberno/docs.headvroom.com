@@ -100,6 +100,18 @@ This is a first-class design goal, not an afterthought.
 
 ---
 
+## Keeping "What's new" current
+
+`docs/whats-new.md` is HeadVroom's changelog: what a user can now do, and when. **Every sprint close adds one entry here**, in the same docs PR as the sprint's feature pages. The sprint-close checklist points at this section.
+
+- **Newest first.** The heading is `## YYYY-MM-DD · Short title {#YYYY-MM-DD}`. The date is the day the work reached `main` of the app repo (production deploys from it), as a New York date.
+- **1 to 4 plain bullets**, written for the user: what they can now do. Link the feature page when there is one.
+- **Internal work stays out** (tests, refactors, deploy and host moves). If it changes what users get, fold it into one *Behind the scenes* bullet. Never pad.
+- **Owner-only features stay out** until another user can use them.
+- **Never invent a release or a date.** Every entry traces to a merge on the app's `main` or a sprint doc. The first back-test, with the rules above, is `scaffolding/261206-changelog-backtest.md`.
+
+---
+
 ## Google Docs Mirroring
 
 Per CDO protocol, all .md docs should also be mirrored to Google Drive:

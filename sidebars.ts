@@ -13,6 +13,11 @@ const sidebars: SidebarsConfig = {
       label: 'Getting Started',
     },
     {
+      type: 'doc',
+      id: 'whats-new',
+      label: "What's new",
+    },
+    {
       type: 'category',
       label: 'Features',
       collapsed: false,
