@@ -2,7 +2,7 @@
 sidebar_label: Tunnels
 ---
 
-# Tunnels
+# <img src="/img/tunnel.svg" alt="" width="32" height="32" style={{verticalAlign: 'middle', marginRight: '0.4rem'}} /> Tunnels
 
 A tunnel links a node in one of your graphs to a node in another of your graphs. It is not a link inside a graph: it never moves a node and never changes the Tree.
 
@@ -17,8 +17,9 @@ Two nodes have at most one tunnel.
 
 ## See them
 
-- The node you are on shows each tunnel as a **violet ring** at the end of a dotted line, named with the far node and its graph.
-- Other nodes with tunnels show a small ring badge with a count.
+- Every tunnel carries the tunnel mark: <img src="/img/tunnel.svg" alt="tunnel mark" width="18" height="18" style={{verticalAlign: 'middle'}} /> violet rings shrinking into the distance.
+- The node you are on shows each tunnel as that mark at the end of a dotted line, named with the far node and its graph.
+- Other nodes with tunnels show a small badge with the mark and a count.
 - The [Info Panel](./info-panel.md) lists them under **Tunnels**.
 - Hover or focus a ring to see the far graph, the far node and up to five of its neighbours.
 
