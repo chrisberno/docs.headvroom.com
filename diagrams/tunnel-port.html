@@ -67,12 +67,13 @@ h1{font-size:18px;margin:0 0 2px}
 .stub{fill:none;stroke:var(--tunnel);stroke-width:1.6;stroke-dasharray:3 4}
 .mouth{cursor:pointer;outline:none}
 .mouth .hit{fill:transparent}
-.mouth .disc{fill:var(--tube-bg);stroke:var(--tunnel);stroke-width:2}
+.mouth .disc{fill:var(--tube-bg);stroke:var(--tunnel);stroke-width:0}
+.mouth .rings{fill:var(--tunnel);fill-rule:evenodd}  /* the tunnel mark: receding rings, same as the app (HV-S8, 2026-12-07) */
 .mouth .spin{fill:none;stroke:var(--tunnel);stroke-width:2;stroke-dasharray:5 6;transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
 .mouth .core{fill:var(--tunnel);opacity:.55}
 .mouth text{fill:var(--label);font-size:12.5px}
 .mouth text .g{fill:var(--tunnel);font-weight:600}
-.mouth:hover .disc,.mouth:focus-visible .disc{stroke-width:3.5}
+.mouth:hover .disc,.mouth:focus-visible .disc{stroke-width:2.5}
 .mouth.glow .disc{animation:glow 1s ease-in-out 2}
 @keyframes glow{50%{stroke-width:7;filter:drop-shadow(0 0 12px var(--tunnel))}}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -169,14 +170,14 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
         <g class="mouth" id="mouthA" tabindex="0" role="button" aria-label="Tunnel to Customer interviews in graph Research">
           <path class="stub" d="M520 222 C580 200,620 180,676 172"/>
           <circle class="hit" cx="700" cy="170" r="40"/>
-          <circle class="disc" cx="700" cy="170" r="22"/><circle class="spin" cx="700" cy="170" r="15"/><circle class="core" cx="700" cy="170" r="6"/>
+          <circle class="disc" cx="700" cy="170" r="22"/><path class="rings" transform="translate(678.4 148.4) scale(1.8)" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM2 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM2 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM2 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z"/>
           <text x="732" y="165"><tspan class="g">Research</tspan></text>
           <text x="732" y="182">Customer interviews</text>
         </g>
         <g class="mouth" id="mouthA2" hidden tabindex="0" role="button" aria-label="Tunnel to Atomic Habits in graph Bookshelf">
           <path class="stub" d="M520 240 C580 262,620 280,676 288"/>
           <circle class="hit" cx="700" cy="290" r="36"/>
-          <circle class="disc" cx="700" cy="290" r="22"/><circle class="spin" cx="700" cy="290" r="15"/><circle class="core" cx="700" cy="290" r="6"/>
+          <circle class="disc" cx="700" cy="290" r="22"/><path class="rings" transform="translate(678.4 268.4) scale(1.8)" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM2 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM2 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM2 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z"/>
           <text x="732" y="285"><tspan class="g">Bookshelf</tspan></text>
           <text x="732" y="302">Atomic Habits</text>
         </g>
@@ -198,7 +199,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
         <g class="mouth" id="mouthB" tabindex="0" role="button" aria-label="Tunnel back to Launch plan in graph Work">
           <path class="stub" d="M385 222 C330 200,300 180,244 172"/>
           <circle class="hit" cx="220" cy="170" r="40"/>
-          <circle class="disc" cx="220" cy="170" r="22"/><circle class="spin" cx="220" cy="170" r="15"/><circle class="core" cx="220" cy="170" r="6"/>
+          <circle class="disc" cx="220" cy="170" r="22"/><path class="rings" transform="translate(198.4 148.4) scale(1.8)" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM2 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM2 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM2 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z"/>
           <text x="188" y="165" text-anchor="end"><tspan class="g">Work</tspan></text>
           <text x="188" y="182" text-anchor="end">Launch plan</text>
         </g>
