@@ -5,7 +5,7 @@ sidebar_position: 2
 
 # Notes
 
-Add rich text notes to any node in your graph.
+Add rich text notes to any node in your Brain Stem.
 
 ## Overview
 
@@ -48,4 +48,4 @@ Changes are:
 - Synced across devices
 - Kept in [History](./history.md), so you can put a node back to an earlier version
 
-In a graph someone shared with you as a viewer, the note is read-only and there is no toolbar.
+In a Brain Stem someone shared with you as a viewer, the note is read-only and there is no toolbar.

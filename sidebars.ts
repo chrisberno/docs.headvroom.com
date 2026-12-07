@@ -14,6 +14,11 @@ const sidebars: SidebarsConfig = {
     },
     {
       type: 'doc',
+      id: 'glossary',
+      label: 'Glossary',
+    },
+    {
+      type: 'doc',
       id: 'whats-new',
       label: "What's new",
     },

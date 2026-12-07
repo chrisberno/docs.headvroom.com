@@ -8,9 +8,9 @@ hide_table_of_contents: true
 
 <img src="img/headvroom-logo-light.png" width="200" alt="Headvroom" />
 
-**Interactive knowledge graph visualization.** Think TheBrain, but modern.
+**Pathways for interconnected thoughts.** Think TheBrain, but modern.
 
-Headvroom is a visual tool for organizing your knowledge as an interactive graph. Create nodes, connect them, and explore relationships between your ideas, resources, and projects.
+Headvroom is a visual tool for organizing your knowledge as interactive Brain Stems. Create nodes, connect them, and explore relationships between your ideas, resources, and projects. New to the words? See the [Glossary](/glossary).
 
 ---
 
@@ -195,12 +195,12 @@ Find your documentation path based on how you interact with Headvroom:
 
 ## What is Headvroom?
 
-Headvroom is a modern knowledge graph visualization tool that helps you:
+Headvroom is a modern visual thinking tool that helps you:
 
 - **Organize visually** - Create nodes for ideas, topics, and resources
 - **Connect everything** - Draw relationships between nodes
-- **Explore naturally** - Click any node to see its connections
-- **Sort at a glance** - [Types and tags](/features/types-tags): a colour and icon per kind of node, tags across graphs
+- **Explore naturally** - Click any node to see its edges
+- **Sort at a glance** - [Types and tags](/features/types-tags): a colour and icon per kind of node, tags across Brain Stems
 - **Attach rich content** - Notes, links, files, media, Google Drive folders
 - **Share publicly** - Embed individual nodes on external sites
 

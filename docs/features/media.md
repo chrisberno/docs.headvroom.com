@@ -83,7 +83,7 @@ A file's name is tidied when it is stored: spaces and other characters become `_
 
 ## Where files are kept
 
-- Each uploaded image or file is stored in your own folder in HeadVroom's storage, and sits at a **public address**: anyone who has that address can open it, even when the graph is private. Do not upload anything you would not want seen.
+- Each uploaded image or file is stored in your own folder in HeadVroom's storage, and sits at a **public address**: anyone who has that address can open it, even when the Brain Stem is private. Do not upload anything you would not want seen.
 - When you delete an image or file, it is removed from storage. A copy can stay reachable at the old address for a short while.
 - Files an agent attaches through an API key or a connected app show here too, under the name the agent gave them. See [Connect an agent](../integrations/mcp/connect-an-agent.md).
-- In a graph shared with you as an editor, files you upload belong to the graph's owner. See [Sharing with people](./sharing-with-people.md#types-files-and-history).
+- In a Brain Stem shared with you as an editor, files you upload belong to the Brain Stem's owner. See [Sharing with people](./sharing-with-people.md#types-files-and-history).

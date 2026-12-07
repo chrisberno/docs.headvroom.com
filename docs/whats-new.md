@@ -10,6 +10,21 @@ What changed in HeadVroom, and when. Newest first. Each date is the day the chan
 
 ---
 
+## 2026-12-07 · New words: Plex, Brain Stem, Edge, Prime {#2026-12-07-new-words}
+
+HeadVroom now uses its own words. Nothing else changed: **your links, shares, embeds and tunnels keep working; no address changed.** See the [Glossary](glossary.md).
+
+| You used to see | Now you see |
+|---|---|
+| Library | **Plex** |
+| graph, brain | **Brain Stem** |
+| link, connection, named link (between two nodes) | **Edge** |
+| the **Stem** badge, **Set as stem** | **Prime**, **Set as prime** |
+
+- **Node** and **Tunnel** keep their names.
+- **Link** keeps its name too, and now only means a web address on a node (the Links tab).
+- Agents and the MCP tools keep their names (`list_brains`, `get_brain` and the rest), so a connected agent needs no change.
+
 ## 2026-12-07 · <img src="/img/tunnel.svg" alt="" width="22" height="22" style={{verticalAlign: 'middle'}} /> Tunnels between your graphs {#2026-12-07}
 
 {/* Sprint HV-S8 Tunnels. Spec: the Tunnels PRD (CTO, 2026-12-03), vault portfolio/headvroom/product/tunnels/prd.md. Sprint doc: portfolio/headvroom/technical/dev-logs/261206-hv-S8-tunnels.md. */}

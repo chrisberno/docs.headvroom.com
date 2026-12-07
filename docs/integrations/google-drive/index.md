@@ -15,11 +15,11 @@ import TabItem from '@theme/TabItem';
 
 ## For Users
 
-Connect your Google Drive to access files directly from your knowledge graph.
+Connect your Google Drive to access files directly from your Brain Stem.
 
 ### How It Works
 
-1. **Click a node** and open the **Integrations** tab of the [Info Panel](/features/info-panel) (only on graphs you own)
+1. **Click a node** and open the **Integrations** tab of the [Info Panel](/features/info-panel) (only on Brain Stems you own)
 2. **Choose Google Drive** in the dropdown at the top of the tab
 3. **Click "Connect Google Drive for folder sync"**
 4. **Authorize with Google**
@@ -35,13 +35,13 @@ You can browse files and subfolders, click files to open in Google (Docs, Sheets
 An AI agent connected to HeadVroom (see [Connect an agent](/integrations/mcp/connect-an-agent)) can work in a node's Drive folder, but only when you allow it for that folder:
 
 1. Connect a folder to the node as above.
-2. Tick **Let agents use this folder**: *Agents with a key that reaches this brain can read every file in this folder and add files. They cannot change or delete files you made.*
+2. Tick **Let agents use this folder**: *Agents with a key that reaches this Brain Stem can read every file in this folder and add files. They cannot change or delete files you made.*
 3. Optionally click **Test agent access**. It saves a small file in the folder, reads it back, overwrites it and deletes it, and lists each step as PASS or FAIL.
 
 What to know:
 
 - **Off by default** for every folder, and off again when a folder is disconnected or replaced. No agent can turn it on; only you can, here.
-- An agent reaches the folder only if its key or app reaches the node's brain, and only files inside that folder.
+- An agent reaches the folder only if its key or app reaches the node's Brain Stem, and only files inside that folder.
 - Agents can save new files (up to 3 MB) and overwrite only files HeadVroom created. They can never change or delete a file you made, and there is no delete.
 - Files agents save do not show in HeadVroom [History](/features/history); the file's description in Drive names the key that saved it.
 - **Reconnect Google Drive:** a connection made before agents could use Drive shows this button. Agents cannot use Drive through it until you reconnect.

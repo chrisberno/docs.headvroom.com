@@ -15,7 +15,7 @@ import TabItem from '@theme/TabItem';
 
 ## For Users
 
-Connect your Google Drive to access files directly from your knowledge graph.
+Connect your Google Drive to access files directly from your Brain Stem.
 
 ### How It Works
 

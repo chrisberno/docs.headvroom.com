@@ -17,8 +17,8 @@ Headvroom allows you to embed nodes on external websites without requiring viewe
 2. Scroll to **Embed Settings** section
 3. Toggle embedding **on**
 4. Choose embed mode:
-   - **Graph Only** - Just the graph visualization
-   - **Graph + Panel** - Graph and content side-by-side
+   - **Brain Stem Only** - Just the Brain Stem visualization
+   - **Brain Stem + Panel** - Brain Stem and content side-by-side
    - **Panel Only** - Just the node content
 5. Copy the generated iframe code
 
@@ -57,6 +57,6 @@ Optionally restrict which domains can embed your node:
 ## Use Cases
 
 - Documentation: Embed knowledge nodes in your docs
-- Blog posts: Showcase relevant graph sections
+- Blog posts: Showcase relevant Brain Stem sections
 - Portfolios: Display project relationships
 - Team wikis: Share specific nodes without full access

@@ -7,6 +7,8 @@ sidebar_position: 11
 
 Technical documentation for self-hosting, integrating, and extending Headvroom.
 
+> **Words:** the app shows **Plex**, **Brain Stem**, **edge** and **Prime**; this guide keeps the internal names (`graphs` table, `/graph/{id}`, `list_brains`, `edges`, `is_stem`). See the [Glossary](/glossary).
+
 ## Tech Stack
 
 - **Frontend**: Next.js 16 (App Router), React 19, TypeScript

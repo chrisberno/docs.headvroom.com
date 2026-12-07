@@ -5,7 +5,7 @@ sidebar_position: 4
 
 # History
 
-See every earlier version of a node and who made it, you or an agent, and put it back in one click. Bring back a node or a link that was deleted.
+See every earlier version of a node and who made it, you or an agent, and put it back in one click. Bring back a node or an edge that was deleted.
 
 History is kept forever and cannot be edited or deleted. Moving a node on the canvas is not a version and is not listed.
 
@@ -13,10 +13,10 @@ History is kept forever and cannot be edited or deleted. Moving a node on the ca
 
 Open a node and pick **History**, the last tab of the Info Panel. A switch at the top gives two views:
 
-- **This node**: the node's own versions, and the links to other nodes it gained or lost.
-- **This graph**: every change in the graph you are on.
+- **This node**: the node's own versions, and the edges to other nodes it gained or lost.
+- **This Brain Stem**: every change in the Brain Stem you are on.
 
-Each entry says **who** made the change, **when**, and **what changed**, as chips: **Title**, **Notes**, **Links**, **Tags**. "Links" covers both the web links in a node's Links tab and the links between nodes on the graph.
+Each entry says **who** made the change, **when**, and **what changed**, as chips: **Title**, **Notes**, **Links**, **Tags**. "Links" covers both the web links in a node's Links tab and the links between nodes on the Brain Stem.
 
 ## Who made a change
 
@@ -38,9 +38,9 @@ In **History → This node**, versions are listed newest first.
 - The put-back is itself a new version (**Restored by You**), so you can undo it the same way.
 - The newest entry is the node as it is now, so it has no Put back.
 
-## Everything that changed in a graph
+## Everything that changed in a Brain Stem {#everything-that-changed-in-a-graph}
 
-**History → This graph** lists every change in the graph, newest first, 50 at a time; **More** loads the next 50.
+**History → This Brain Stem** lists every change in the Brain Stem, newest first, 50 at a time; **More** loads the next 50.
 
 - The **Who** menu shows only one person's or one agent's changes.
 - Click an entry for a node that still exists to go to it.
@@ -49,21 +49,21 @@ In **History → This node**, versions are listed newest first.
 
 **Delete Node** asks no question. Instead:
 
-1. For **10 seconds**, a bar at the bottom of the graph says *Deleted "name"* with **Undo**. Undo brings the node back with its links and its GitHub link.
-2. After that, open any node, go to **History → This graph**, and press **Restore** on the *Deleted* entry. A node an agent deleted comes back the same way.
+1. For **10 seconds**, a bar at the bottom of the Brain Stem says *Deleted "name"* with **Undo**. Undo brings the node back with its edges and its GitHub link.
+2. After that, open any node, go to **History → This Brain Stem**, and press **Restore** on the *Deleted* entry. A node an agent deleted comes back the same way.
 
 A link to a node that is **also deleted** cannot come back yet; the message names it. Restore that other node too, and the link returns with it.
 
-## Bring back a single link
+## Bring back a single edge {#bring-back-a-single-link}
 
-A link removed on its own shows as *Removed link …* in History (This node or This graph), with **Restore link**. It comes back with the same ends, type and settings.
+An edge removed on its own shows as *Removed edge …* in History (This node or This Brain Stem), with **Restore edge**. It comes back with the same ends, type and settings.
 
-- It is refused while the link is already there, while a node at either end is deleted, or when **Move to graph** has left its two ends in different graphs. The message says which.
+- It is refused while the edge is already there, while a node at either end is deleted, or when **Move to Brain Stem** has left its two ends in different Brain Stems. The message says which.
 - Links removed together with a deleted node come back when you restore that node, so they have no button of their own.
 
 ## What History cannot do yet
 
-- Bring back a whole deleted graph (its data is kept).
+- Bring back a whole deleted Brain Stem (its data is kept).
 - Let agents read History or restore through the MCP.
-- Show an agent's change live while you have the graph open: it appears after you reopen the graph.
+- Show an agent's change live while you have the Brain Stem open: it appears after you reopen the Brain Stem.
 - Show a word-by-word diff. Preview shows the whole version.

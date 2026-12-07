@@ -4,7 +4,7 @@ import type * as Preset from '@docusaurus/preset-classic';
 
 const config: Config = {
   title: 'Headvroom Documentation',
-  tagline: 'Interactive knowledge graph visualization',
+  tagline: 'Pathways for interconnected thoughts',
   favicon: 'img/favicon.ico',
 
   future: {
@@ -85,6 +85,10 @@ const config: Config = {
             {
               label: 'Getting Started',
               to: '/getting-started',
+            },
+            {
+              label: 'Glossary',
+              to: '/glossary',
             },
             {
               label: 'Features',

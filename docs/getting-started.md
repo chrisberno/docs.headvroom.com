@@ -20,13 +20,13 @@ A session lasts up to seven days. Details, and what to do if HeadVroom says your
 
 ---
 
-## Your First Graph
+## Your First Brain Stem {#your-first-graph}
 
-When you log in, you land on the **[Library](features/library)**: every graph you own as a card. Click **New graph** to start one, or click a card to open it.
+When you log in, you land on the **[Plex](features/library)**: every Brain Stem you own as a card. Click **New Brain Stem** to start one, or click a card to open it.
 
 ### Create Your First Node
 
-A new graph opens on its **stem node**, the first node of the graph.
+A new Brain Stem opens on its **stem node**, the first node of the Brain Stem.
 
 1. Press `/` (or click the **Search/Create** box at the top left)
 2. Type a name for the new node
@@ -40,9 +40,9 @@ Every node has a small **gate** on each side. Drag from a gate of one node and l
 
 - from the **bottom** gate, the other node becomes its **child**
 - from the **top** gate, its **parent**
-- from a **side** gate, a **lateral** link
+- from a **side** gate, a **lateral** edge
 
-Let go on empty canvas instead and HeadVroom makes a new node there, already linked. More in [Nodes & Connections](features/nodes-connections).
+Let go on empty canvas instead and HeadVroom makes a new node there, already joined by an edge. More in [Nodes & Edges](features/nodes-connections).
 
 The **Info Panel** on the right shows the node you are on: its notes, links, files and more. Press `i` to hide or show it. See [Info Panel](features/info-panel).
 
@@ -74,13 +74,13 @@ Right-click the node and choose **Rename**, or click its title at the top of the
 1. Right-click the node
 2. Choose **Delete Node** (there is no confirm)
 
-Its links to other nodes are removed with it. For 10 seconds, **Undo** at the bottom of the graph brings it all back; after that, use [History](./features/history).
+Its edges to other nodes are removed with it. For 10 seconds, **Undo** at the bottom of the Brain Stem brings it all back; after that, use [History](./features/history).
 
 ### Delete an Edge
 1. Right-click the edge
-2. Choose **Delete Connection** (there is no confirm)
+2. Choose **Delete Edge** (there is no confirm)
 
-To bring it back, use **Restore link** in [History](./features/history).
+To bring it back, use **Restore edge** in [History](./features/history).
 
 ---
 
@@ -101,9 +101,9 @@ There is no Delete key shortcut: delete from the right-click menu.
 
 ## Next Steps
 
-- **[Nodes & Connections](/features/nodes-connections)** - Deep dive into graph operations
+- **[Nodes & Edges](/features/nodes-connections)** - Deep dive into Brain Stem operations
 - **[Info Panel](/features/info-panel)** - Notes, links, files and the lock from agents
 - **[Notes](/features/notes)** - Add rich text notes to nodes
 - **[Google Drive Integration](/integrations/google-drive)** - Connect your cloud folders
-- **[Connect an agent](/integrations/mcp/connect-an-agent)** - Let ChatGPT, Gemini, Claude Code or your own bot work in your graphs
+- **[Connect an agent](/integrations/mcp/connect-an-agent)** - Let ChatGPT, Gemini, Claude Code or your own bot work in your Brain Stems
 - **[Themes & Layouts](/features/themes-layouts)** - Customize the look and feel

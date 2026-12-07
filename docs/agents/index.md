@@ -7,6 +7,8 @@ sidebar_position: 12
 
 Condensed documentation for AI agents deploying or configuring Headvroom.
 
+> **Words:** the app shows **Plex**, **Brain Stem**, **edge** and **Prime**; this guide keeps the internal names (`graphs` table, `/graph/{id}`, `list_brains`, `edges`, `is_stem`). See the [Glossary](/glossary).
+
 ## 15-Minute Quickstart {#15-minute-quickstart}
 
 Deploy a working Headvroom instance in 15 minutes.

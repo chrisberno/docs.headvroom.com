@@ -9,18 +9,26 @@ Everything you need to know to use Headvroom effectively.
 
 ## What is Headvroom?
 
-Headvroom is a visual knowledge management tool. Instead of folders and files, you organize information as a **graph** of connected **nodes**.
+Headvroom is a visual knowledge management tool. Instead of folders and files, you organize information as **Brain Stems**: pathways of **nodes** joined by **edges**.
 
 ## Core Concepts
 
+Every word is in the [Glossary](/glossary).
+
+### Plex
+It starts here: your home page, with every Brain Stem you own or that is shared with you. The one you open first is your **Prime**.
+
+### Brain Stems
+Pathways for interconnected thoughts: one map of nodes and the edges between them.
+
 ### Nodes
-Individual items in your graph - ideas, topics, resources, projects, or anything else you want to track.
+Individual items in your Brain Stem - ideas, topics, resources, projects, or anything else you want to track.
 
 ### Edges
-Connections between nodes. They show relationships and let you navigate by clicking.
+Relationships between nodes. They show relationships and let you navigate by clicking.
 
 ### Info Panel
-The column on the right of a graph. It shows the node you are on: notes, links, files, and more. Press `i` to hide or show it.
+The column on the right of a Brain Stem. It shows the node you are on: notes, links, files, and more. Press `i` to hide or show it.
 
 ## Quick Reference
 
@@ -35,13 +43,13 @@ The column on the right of a graph. It shows the node you are on: notes, links, 
 | Upload files | Click node → Media tab → drag files |
 | Change theme | Avatar → Settings → **Appearance** |
 | Change view | **Map · Tree · Cards** beside the search box |
-| Share a graph | **Share** at the top of the graph |
+| Share a Brain Stem | **Share** at the top of the Brain Stem |
 | Connect an AI agent | Avatar → Settings → **API Keys** |
 
 ## Feature Guides
 
 - **[Getting Started](/getting-started)** - First-time setup
-- **[Nodes & Connections](/features/nodes-connections)** - Graph basics
+- **[Nodes & Edges](/features/nodes-connections)** - Brain Stem basics
 - **[Info Panel](/features/info-panel)** - The node's panel, its tabs, and the lock from agents
 - **[Notes](/features/notes)** - Rich text notes
 - **[Links](/features/links)** - External URLs
@@ -56,5 +64,5 @@ The column on the right of a graph. It shows the node you are on: notes, links, 
 
 - Auto-saves as you work
 - Syncs across devices (same account)
-- You choose who sees a graph: share it with people, publish a public link, or embed a node
-- Each agent reaches only the brains you gave it, and **Lock from agents** keeps a node out of every agent's reach
+- You choose who sees a Brain Stem: share it with people, publish a public link, or embed a node
+- Each agent reaches only the Brain Stems you gave it, and **Lock from agents** keeps a node out of every agent's reach
