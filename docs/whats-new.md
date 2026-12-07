@@ -10,6 +10,16 @@ What changed in HeadVroom, and when. Newest first. Each date is the day the chan
 
 ---
 
+## 2026-12-07 · Tunnels between your graphs {#2026-12-07}
+
+{/* Sprint HV-S8 Tunnels. Spec: the Tunnels PRD (CTO, 2026-12-03), vault portfolio/headvroom/product/tunnels/prd.md. Sprint doc: portfolio/headvroom/technical/dev-logs/261206-hv-S8-tunnels.md. */}
+
+- **Dig a tunnel** from a node in one of your graphs to a node in another. Right-click a node, or use its Links tab, then search across all your graphs. See [Tunnels](features/tunnels.md).
+- A tunnel shows as a **violet ring** beside the node. Hover it to see where it comes out; click it to travel there. A chip in the header and **Back** bring you home.
+- **Every node has its own address** you can copy and open, and Back and Forward now cross between graphs.
+- Choose how the trip looks in **Settings → Appearance → Tunnel trip**: Full, Quick, Fade or Off.
+- Tunnels are yours alone: people you share a graph with, public pages and embeds never see them. Agents get `create_tunnel` and `delete_tunnel`.
+
 ## 2026-12-06 · Share a graph; sign in with your Onreb account {#2026-12-06}
 
 - **Share a graph with another person** as **Can edit** or **Can view**, from one Share dialog. You can change their role or remove them at any time. See [Sharing with people](features/sharing-with-people.md).
