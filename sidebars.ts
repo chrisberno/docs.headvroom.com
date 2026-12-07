@@ -35,6 +35,7 @@ const sidebars: SidebarsConfig = {
         'features/pins',
         'features/notes',
         'features/links',
+        'features/tunnels',
         'features/media',
         'features/themes-layouts',
         'features/embedding-sharing',
