@@ -26,6 +26,7 @@ const sidebars: SidebarsConfig = {
         'features/sharing-with-people',
         'features/nodes-connections',
         'features/navigation',
+        'features/info-panel',
         'features/library',
         'features/move-to-graph',
         'features/views',
@@ -56,6 +57,7 @@ const sidebars: SidebarsConfig = {
             id: 'integrations/mcp/index',
           },
           items: [
+            'integrations/mcp/connect-an-agent',
             'integrations/mcp/setup',
             'integrations/mcp/resources',
             'integrations/mcp/troubleshooting',

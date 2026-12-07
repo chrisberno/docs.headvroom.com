@@ -9,13 +9,14 @@ Attach images, videos, audio, code snippets, and files to your nodes.
 
 ## Overview
 
-The Media section provides a tabbed interface for six content types:
+The **Media** tab of the [Info Panel](./info-panel.md) has six tabs, each with a count: **Images**, **Videos**, **Audio**, **Code**, **Iframes** and **Files**.
 
 ## Images
 
-Upload images directly to your nodes.
+Upload images directly to your nodes, or add one by its address.
 
 - **Drag & drop** or click to browse
+- Or paste an image's address in **Paste image URL...** and click **Add**
 - Supported: JPEG, PNG, GIF, WebP, SVG
 - Max size: 50MB per file
 - View in lightbox (click thumbnail)
@@ -72,9 +73,17 @@ Only embed content from trusted sources. Custom iframes are sandboxed for securi
 Upload and manage file attachments.
 
 - **Drag & drop** or click to browse
-- Supported: PDFs, documents, archives, etc.
+- Supported: PDF, plain text, Markdown, CSV and ZIP files (and audio and video files: MP3, WAV, OGG, WebM, MP4, MOV)
+- Other types are refused with *File type … is not allowed*
 - Max size: 50MB per file
 - Download via download icon
 - Delete via trash icon
 
-Files are stored securely in Supabase Storage.
+A file's name is tidied when it is stored: spaces and other characters become `_`.
+
+## Where files are kept
+
+- Each uploaded image or file is stored in your own folder in HeadVroom's storage, and sits at a **public address**: anyone who has that address can open it, even when the graph is private. Do not upload anything you would not want seen.
+- When you delete an image or file, it is removed from storage. A copy can stay reachable at the old address for a short while.
+- Files an agent attaches through an API key or a connected app show here too, under the name the agent gave them. See [Connect an agent](../integrations/mcp/connect-an-agent.md).
+- In a graph shared with you as an editor, files you upload belong to the graph's owner. See [Sharing with people](./sharing-with-people.md#types-files-and-history).
