@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tunnel port mock</title>
+<style>
+/* MOCK ONLY. Lives in docs/, not in the app. Names and graphs are invented. */
+:root{
+  --bg:#F9FAFB; --bg-subtle:#FFFFFF; --border:#E5E7EB; --text:#1F2937; --muted:#6B7280;
+  --label:#374151; --box:#FFFFFF; --edge:#4F5B6E; --dot:#B8BEC9;
+  --ga:#0284C7; --ga-glow:rgba(2,132,199,.28);            /* graph "Work" */
+  --gb:#7C3AED; --gb-glow:rgba(124,58,237,.26);           /* graph "Research" */
+  --tunnel:#7C3AED; --tube-bg:#EEF0FB; --tube-ink:30,27,75;
+  --shadow:0 10px 30px rgba(15,23,42,.14);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B0B0E; --bg-subtle:#151518; --border:#2D2D30; --text:#E8E8E8; --muted:#A0A0A0;
+    --label:#C8D0DC; --box:#11181D; --edge:#8FA3BD; --dot:#3A3F4A;
+    --ga:#6EE7F9; --ga-glow:rgba(110,231,249,.35);
+    --gb:#A78BFA; --gb-glow:rgba(167,139,250,.4);
+    --tunnel:#A78BFA; --tube-bg:#05050B; --tube-ink:224,231,255;
+    --shadow:0 12px 34px rgba(0,0,0,.55);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B0B0E; --bg-subtle:#151518; --border:#2D2D30; --text:#E8E8E8; --muted:#A0A0A0;
+  --label:#C8D0DC; --box:#11181D; --edge:#8FA3BD; --dot:#3A3F4A;
+  --ga:#6EE7F9; --ga-glow:rgba(110,231,249,.35);
+  --gb:#A78BFA; --gb-glow:rgba(167,139,250,.4);
+  --tunnel:#A78BFA; --tube-bg:#05050B; --tube-ink:224,231,255;
+  --shadow:0 12px 34px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:16px}
+h1{font-size:18px;margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 12px}
+.app{border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--bg)}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--bg-subtle);border-bottom:1px solid var(--border);flex-wrap:wrap}
+.bar .ghost{background:none;border:0;padding:6px 8px;border-radius:6px;color:var(--muted)}
+.bar .ghost:hover:not(:disabled){background:var(--bg);color:var(--text)}
+.bar .ghost:disabled{opacity:.3;cursor:default}
+.search{flex:0 1 200px;border:1px solid var(--border);border-radius:8px;padding:6px 10px;color:var(--muted);background:var(--bg)}
+.gtitle{font-weight:600;font-size:16px;display:flex;align-items:center;gap:8px}
+.gdot{width:10px;height:10px;border-radius:50%;background:var(--g)}
+.ret{display:none;align-items:center;gap:6px;border:1px solid var(--tunnel);color:var(--text);background:var(--bg);border-radius:999px;padding:4px 10px 4px 6px}
+.ret.on{display:inline-flex;animation:slide .35s ease-out}
+.ret .ring{width:14px;height:14px;border-radius:50%;border:2px dashed var(--tunnel)}
+@keyframes slide{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.stage{position:relative;aspect-ratio:1000/560;overflow:hidden;
+  background:radial-gradient(var(--dot) 1px,transparent 1.2px) 0 0/22px 22px,var(--bg)}
+.scene{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity}
+.scene[hidden]{display:none}
+.edge{fill:none;stroke:var(--edge);stroke-width:1.4}
+.node rect{fill:transparent;stroke:none}
+.node text{fill:var(--label);font-size:15px;text-anchor:middle;dominant-baseline:middle}
+.node.active rect{fill:var(--box);stroke:var(--g);stroke-width:2;filter:drop-shadow(0 0 10px var(--gglow))}
+.node.active text{fill:var(--text);font-weight:700}
+.node.pulse rect{animation:pulse 1.1s ease-out 1}
+@keyframes pulse{0%{stroke-width:9;filter:drop-shadow(0 0 26px var(--gglow))}100%{stroke-width:2}}
+.gate{fill:var(--bg);stroke:var(--edge);stroke-width:1.2}
+/* the tunnel mouth */
+.stub{fill:none;stroke:var(--tunnel);stroke-width:1.6;stroke-dasharray:3 4}
+.mouth{cursor:pointer;outline:none}
+.mouth .hit{fill:transparent}
+.mouth .disc{fill:var(--tube-bg);stroke:var(--tunnel);stroke-width:2}
+.mouth .spin{fill:none;stroke:var(--tunnel);stroke-width:2;stroke-dasharray:5 6;transform-box:fill-box;transform-origin:center;animation:spin 6s linear infinite}
+.mouth .core{fill:var(--tunnel);opacity:.55}
+.mouth text{fill:var(--label);font-size:12.5px}
+.mouth text .g{fill:var(--tunnel);font-weight:600}
+.mouth:hover .disc,.mouth:focus-visible .disc{stroke-width:3.5}
+.mouth.glow .disc{animation:glow 1s ease-in-out 2}
+@keyframes glow{50%{stroke-width:7;filter:drop-shadow(0 0 12px var(--tunnel))}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.mouth[hidden]{display:none}
+#tube{position:absolute;inset:0;width:100%;height:100%;display:none}
+.triplabel{position:absolute;left:0;right:0;top:44%;text-align:center;font-size:clamp(18px,3.4vw,34px);font-weight:700;letter-spacing:.02em;
+  color:rgb(var(--tube-ink));opacity:0;transition:opacity .18s;pointer-events:none}
+.triplabel small{display:block;font-size:.45em;font-weight:500;opacity:.75;letter-spacing:.08em;text-transform:uppercase}
+.triplabel.on{opacity:1}
+.preview{position:absolute;width:min(250px,60%);background:var(--bg-subtle);border:1px solid var(--border);border-radius:10px;box-shadow:var(--shadow);padding:10px 12px;display:none;z-index:3}
+.preview.on{display:block}
+.preview .to{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--tunnel);font-weight:600}
+.preview b{display:block;font-size:15px;margin:2px 0 6px}
+.preview ul{margin:0 0 8px;padding:0;list-style:none;color:var(--muted);font-size:12.5px}
+.preview li::before{content:"· "}
+.preview .go{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
+kbd{border:1px solid var(--border);border-bottom-width:2px;border-radius:4px;padding:0 5px;font:12px ui-monospace,monospace;background:var(--bg)}
+.trail{position:absolute;left:10px;right:10px;bottom:8px;display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);overflow:hidden;white-space:nowrap}
+.trail .chip{padding:2px 8px;border-radius:6px}
+.trail .chip.cur{background:var(--bg-subtle);border:1px solid var(--border);color:var(--text)}
+.trail .chip.x{border:1px dashed var(--tunnel);color:var(--text);cursor:pointer;background:var(--bg)}
+.menu{position:absolute;background:var(--bg-subtle);border:1px solid var(--border);border-radius:8px;box-shadow:var(--shadow);padding:4px;display:none;z-index:4;min-width:190px}
+.menu.on{display:block}
+.menu button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 10px;border-radius:6px}
+.menu button:hover{background:var(--bg)}
+.menu .hot{color:var(--tunnel);font-weight:600}
+.steps{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--border);background:var(--bg-subtle);flex-wrap:wrap}
+.step{flex:1 1 150px;border:1px solid var(--border);border-radius:8px;padding:6px 9px;color:var(--muted);font-size:12.5px;background:var(--bg)}
+.step b{display:block;color:var(--text);font-size:13px}
+.step.on{border-color:var(--tunnel);box-shadow:inset 0 0 0 1px var(--tunnel)}
+.controls{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;margin:12px 0 0}
+.btn{border:1px solid var(--border);background:var(--bg-subtle);border-radius:8px;padding:7px 12px}
+.btn.primary{background:var(--tunnel);border-color:var(--tunnel);color:#fff;font-weight:600}
+:root[data-theme="dark"] .btn.primary{color:#0B0B0E}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#0B0B0E}}
+.btn:disabled{opacity:.45;cursor:default}
+label.opt{display:inline-flex;gap:6px;align-items:center;color:var(--muted)}
+select{font:inherit;color:var(--text);background:var(--bg-subtle);border:1px solid var(--border);border-radius:6px;padding:4px 6px}
+.note{color:var(--muted);font-size:12.5px;margin-top:10px}
+/* picker */
+dialog{border:1px solid var(--border);border-radius:12px;background:var(--bg-subtle);color:var(--text);padding:0;width:min(640px,94vw);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+.pk-head{padding:12px 14px;border-bottom:1px solid var(--border)}
+.pk-head .from{font-size:12px;color:var(--muted);margin-bottom:6px}
+.pk-head input{width:100%;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:8px 10px}
+.pk-body{display:grid;grid-template-columns:1.1fr 1fr;min-height:230px}
+.pk-list{border-right:1px solid var(--border);padding:8px;overflow:auto;max-height:300px}
+.pk-g{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:8px 6px 2px;display:flex;align-items:center;gap:6px}
+.pk-g i{width:8px;height:8px;border-radius:50%;background:var(--muted);display:inline-block}
+.pk-row{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;padding:6px 8px;border-radius:6px}
+.pk-row:hover{background:var(--bg)}
+.pk-row[aria-selected="true"]{border-color:var(--tunnel);background:var(--bg)}
+.pk-row[disabled]{opacity:.45;cursor:default}
+.pk-prev{padding:12px 14px}
+.pk-prev .to{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--tunnel);font-weight:600}
+.pk-prev h3{margin:2px 0 6px;font-size:16px}
+.pk-prev p{margin:0 0 8px;color:var(--muted);font-size:13px}
+.pk-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--border);font-size:12.5px;color:var(--muted)}
+@media (max-width:560px){.pk-body{grid-template-columns:1fr}.pk-list{border-right:0;border-bottom:1px solid var(--border)}}
+@media (prefers-reduced-motion: reduce){.mouth .spin,.mouth.glow .disc,.node.pulse rect,.ret.on{animation:none}}
+.rm .mouth .spin,.rm .mouth.glow .disc,.rm .node.pulse rect{animation:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>HeadVroom Tunnels: the tunnel port experience (mock)</h1>
+  <p class="sub">Click the violet ring beside the active node to travel. Come back with the Back arrow, the return chip, or the ring on the far side. Graph and node names are invented.</p>
+
+  <div class="app" id="app">
+    <div class="bar">
+      <button class="ghost" title="Graph library">▤ Library</button>
+      <button class="ghost" id="back" title="Back (Alt+←)" disabled aria-label="Back">←</button>
+      <button class="ghost" id="fwd" title="Forward" disabled aria-label="Forward">→</button>
+      <button class="ret" id="ret" title="Go back through the tunnel"><span class="ring"></span><span id="retText"></span></button>
+      <span class="search">⌕ Search/Create</span>
+      <span class="gtitle" id="gtitle"><span class="gdot" style="--g:var(--ga)"></span><span>Work</span></span>
+    </div>
+
+    <div class="stage" id="stage">
+      <!-- Graph A: Work -->
+      <svg class="scene" id="sceneA" viewBox="0 0 1000 560" style="--g:var(--ga);--gglow:var(--ga-glow)" aria-label="Graph: Work">
+        <path class="edge" d="M430 110 C430 170,430 170,430 210"/>
+        <path class="edge" d="M430 250 C430 320,200 300,200 370"/>
+        <path class="edge" d="M430 250 C430 320,430 320,430 370"/>
+        <path class="edge" d="M430 250 C430 320,660 300,660 370"/>
+        <g class="node"><rect x="380" y="70" width="100" height="40" rx="8"/><text x="430" y="90">Work</text></g>
+        <g class="node active" id="nodeA"><rect x="340" y="210" width="180" height="42" rx="9"/><text x="430" y="231">Launch plan</text></g>
+        <g class="node"><rect x="150" y="370" width="100" height="40" rx="8"/><text x="200" y="390">Pricing</text></g>
+        <g class="node"><rect x="370" y="370" width="120" height="40" rx="8"/><text x="430" y="390">Messaging</text></g>
+        <g class="node"><rect x="610" y="370" width="100" height="40" rx="8"/><text x="660" y="390">Timeline</text></g>
+        <circle class="gate" cx="430" cy="210" r="4"/><circle class="gate" cx="430" cy="252" r="4"/>
+        <circle class="gate" cx="340" cy="231" r="4"/><circle class="gate" cx="520" cy="231" r="4"/>
+        <!-- tunnel mouth -->
+        <g class="mouth" id="mouthA" tabindex="0" role="button" aria-label="Tunnel to Customer interviews in graph Research">
+          <path class="stub" d="M520 222 C580 200,620 180,676 172"/>
+          <circle class="hit" cx="700" cy="170" r="40"/>
+          <circle class="disc" cx="700" cy="170" r="22"/><circle class="spin" cx="700" cy="170" r="15"/><circle class="core" cx="700" cy="170" r="6"/>
+          <text x="732" y="165"><tspan class="g">Research</tspan></text>
+          <text x="732" y="182">Customer interviews</text>
+        </g>
+        <g class="mouth" id="mouthA2" hidden tabindex="0" role="button" aria-label="Tunnel to Atomic Habits in graph Bookshelf">
+          <path class="stub" d="M520 240 C580 262,620 280,676 288"/>
+          <circle class="hit" cx="700" cy="290" r="36"/>
+          <circle class="disc" cx="700" cy="290" r="22"/><circle class="spin" cx="700" cy="290" r="15"/><circle class="core" cx="700" cy="290" r="6"/>
+          <text x="732" y="285"><tspan class="g">Bookshelf</tspan></text>
+          <text x="732" y="302">Atomic Habits</text>
+        </g>
+      </svg>
+
+      <!-- Graph B: Research -->
+      <svg class="scene" id="sceneB" viewBox="0 0 1000 560" style="--g:var(--gb);--gglow:var(--gb-glow)" aria-label="Graph: Research" hidden>
+        <path class="edge" d="M500 120 C500 170,500 170,500 210"/>
+        <path class="edge" d="M500 252 C500 320,270 300,270 370"/>
+        <path class="edge" d="M500 252 C500 320,500 320,500 370"/>
+        <path class="edge" d="M500 252 C500 320,730 300,730 370"/>
+        <g class="node"><rect x="440" y="80" width="120" height="40" rx="8"/><text x="500" y="100">Research</text></g>
+        <g class="node active" id="nodeB"><rect x="385" y="210" width="230" height="42" rx="9"/><text x="500" y="231">Customer interviews</text></g>
+        <g class="node"><rect x="210" y="370" width="120" height="40" rx="8"/><text x="270" y="390">Interview 01</text></g>
+        <g class="node"><rect x="440" y="370" width="120" height="40" rx="8"/><text x="500" y="390">Interview 02</text></g>
+        <g class="node"><rect x="680" y="370" width="100" height="40" rx="8"/><text x="730" y="390">Themes</text></g>
+        <circle class="gate" cx="500" cy="210" r="4"/><circle class="gate" cx="500" cy="252" r="4"/>
+        <circle class="gate" cx="385" cy="231" r="4"/><circle class="gate" cx="615" cy="231" r="4"/>
+        <g class="mouth" id="mouthB" tabindex="0" role="button" aria-label="Tunnel back to Launch plan in graph Work">
+          <path class="stub" d="M385 222 C330 200,300 180,244 172"/>
+          <circle class="hit" cx="220" cy="170" r="40"/>
+          <circle class="disc" cx="220" cy="170" r="22"/><circle class="spin" cx="220" cy="170" r="15"/><circle class="core" cx="220" cy="170" r="6"/>
+          <text x="188" y="165" text-anchor="end"><tspan class="g">Work</tspan></text>
+          <text x="188" y="182" text-anchor="end">Launch plan</text>
+        </g>
+      </svg>
+
+      <canvas id="tube"></canvas>
+      <div class="triplabel" id="tripLabel"></div>
+
+      <div class="preview" id="preview">
+        <div class="to" id="pvTo"></div><b id="pvTitle"></b>
+        <ul id="pvList"></ul>
+        <div class="go"><span>Click to travel</span><span><kbd>Enter</kbd></span></div>
+      </div>
+
+      <div class="menu" id="menu">
+        <button>Add child</button><button>Add linked node</button>
+        <button class="hot" id="menuDig">◎ Dig a tunnel…</button>
+        <button>Pin</button><button>Lock from agents</button>
+      </div>
+
+      <div class="trail" id="trail"></div>
+    </div>
+
+    <div class="steps">
+      <div class="step" data-s="1"><b>1 · Create</b>Right-click a node, “Dig a tunnel”, pick a node in any graph.</div>
+      <div class="step on" data-s="2"><b>2 · See</b>A violet ring beside the node names the far graph and node.</div>
+      <div class="step" data-s="3"><b>3 · Travel</b>Click the ring. You dive in; the far graph's name shows mid-trip.</div>
+      <div class="step" data-s="4"><b>4 · Arrive</b>The ring closes on the far node, already focused.</div>
+      <div class="step" data-s="5"><b>5 · Come back</b>Back arrow, return chip, or the ring that leads home.</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn primary" id="go">Travel through the tunnel</button>
+    <button class="btn" id="dig">Show how a tunnel is made</button>
+    <button class="btn" id="reset">Reset</button>
+    <label class="opt">Speed <select id="speed"><option value="1">Real (about 1 s)</option><option value="0.35">Slow motion</option></select></label>
+    <label class="opt"><input type="checkbox" id="slow"> Slow network (trip holds)</label>
+    <label class="opt"><input type="checkbox" id="rm"> Reduced motion</label>
+    <label class="opt">Theme <select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+  </div>
+  <p class="note">What the mock stands for: ring beside node = a tunnel (a link to a node in another graph). Trip = dive (0.26 s) → tunnel (0.38 s, longer only while the far graph loads) → arrive (0.32 s). Any key or click skips it. With reduced motion it is a 0.15 s fade. Each graph keeps its own colour, and the tunnel blends from one to the other, so you can tell where you are heading.</p>
+</div>
+
+<dialog id="picker">
+  <div class="pk-head">
+    <div class="from">Tunnel from <b>Launch plan</b> · Work</div>
+    <input id="pkQ" value="habits" aria-label="Search every graph">
+  </div>
+  <div class="pk-body">
+    <div class="pk-list" id="pkList"></div>
+    <div class="pk-prev" id="pkPrev"></div>
+  </div>
+  <div class="pk-foot">
+    <span>Searches every graph you own. Only you see tunnels.</span>
+    <span><button class="btn" id="pkCancel">Cancel</button> <button class="btn primary" id="pkDig" disabled>Dig tunnel</button></span>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var stage = $('stage'), tube = $('tube'), ctx = tube.getContext('2d');
+  var W = 1000, H = 560;
+  var SC = {
+    A: { el: $('sceneA'), title: 'Work', node: 'Launch plan', nodeEl: $('nodeA'), nodePt: [430, 231], mouth: $('mouthA'), mouthPt: [700, 170], color: '--ga', to: 'B',
+         pv: { to: 'Research', title: 'Customer interviews', list: ['Interview 01', 'Interview 02', 'Themes'], at: [58, 40] } },
+    B: { el: $('sceneB'), title: 'Research', node: 'Customer interviews', nodeEl: $('nodeB'), nodePt: [500, 231], mouth: $('mouthB'), mouthPt: [220, 170], color: '--gb', to: 'A',
+         pv: { to: 'Work', title: 'Launch plan', list: ['Pricing', 'Messaging', 'Timeline'], at: [6, 40] } }
+  };
+  var here = 'A', trips = [], busy = false, skip = false, raf = 0;
+
+  function hide(el, yes){ if (yes) el.setAttribute('hidden', ''); else el.removeAttribute('hidden'); }
+  function css(name){ return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+  function rgb(hex){ hex = hex.replace('#', ''); return [parseInt(hex.substr(0, 2), 16), parseInt(hex.substr(2, 2), 16), parseInt(hex.substr(4, 2), 16)]; }
+  function px(pt){ var r = stage.getBoundingClientRect(); return [pt[0] / W * r.width, pt[1] / H * r.height, r]; }
+  function pct(pt){ return (pt[0] / W * 100) + '% ' + (pt[1] / H * 100) + '%'; }
+  function reduced(){ return $('rm').checked || matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function speed(){ return parseFloat($('speed').value); }
+  function wait(ms){ return new Promise(function(done){ var t0 = performance.now(); (function tick(){ if (skip || performance.now() - t0 >= ms) done(); else requestAnimationFrame(tick); })(); }); }
+  function step(n){ document.querySelectorAll('.step').forEach(function(s){ s.classList.toggle('on', s.dataset.s == n); }); }
+
+  /* the tunnel itself: rings rushing outward, colour blending from one graph to the other */
+  var ring = { on: false, t0: 0, from: [0, 0], to: [0, 0], ca: [0, 0, 0], cb: [0, 0, 0], dur: 1 };
+  function sizeTube(){ var r = stage.getBoundingClientRect(), d = window.devicePixelRatio || 1; tube.width = r.width * d; tube.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); return r; }
+  function draw(){
+    if (!ring.on) return;
+    var r = stage.getBoundingClientRect(), now = performance.now(), k = Math.min(1, (now - ring.t0) / ring.dur);
+    var cx = ring.from[0] + (ring.to[0] - ring.from[0]) * k, cy = ring.from[1] + (ring.to[1] - ring.from[1]) * k;
+    var c = [0, 1, 2].map(function(i){ return Math.round(ring.ca[i] + (ring.cb[i] - ring.ca[i]) * k); });
+    var max = Math.hypot(r.width, r.height);
+    ctx.fillStyle = css('--tube-bg'); ctx.fillRect(0, 0, r.width, r.height);
+    var N = 11, flow = (now - ring.t0) / 520;
+    for (var i = 0; i < N; i++) {
+      var f = ((i / N) + flow) % 1, rad = f * f * max;
+      ctx.beginPath(); ctx.arc(cx, cy, rad + 4, 0, Math.PI * 2);
+      ctx.lineWidth = 1 + f * 9; ctx.strokeStyle = 'rgba(' + c.join(',') + ',' + (0.12 + f * 0.6) + ')'; ctx.stroke();
+    }
+    for (var j = 0; j < 22; j++) {
+      var a = j / 22 * Math.PI * 2 + 0.3, g = ((j * 0.37) + flow * 1.6) % 1, r1 = g * g * max, r2 = r1 + 18 + g * 70;
+      ctx.beginPath(); ctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1); ctx.lineTo(cx + Math.cos(a) * r2, cy + Math.sin(a) * r2);
+      ctx.lineWidth = 1 + g * 2; ctx.strokeStyle = 'rgba(' + css('--tube-ink') + ',' + (g * 0.35) + ')'; ctx.stroke();
+    }
+    raf = requestAnimationFrame(draw);
+  }
+  function clip(pt, radius){ var p = px(pt); tube.style.clipPath = 'circle(' + radius + 'px at ' + p[0] + 'px ' + p[1] + 'px)'; }
+  function far(pt){ var p = px(pt), r = p[2]; return Math.max(Math.hypot(p[0], p[1]), Math.hypot(r.width - p[0], p[1]), Math.hypot(p[0], r.height - p[1]), Math.hypot(r.width - p[0], r.height - p[1])) + 4; }
+  function iris(pt, a, b, ms, ease){
+    return new Promise(function(done){ var t0 = performance.now(); (function tick(){
+      var k = skip ? 1 : Math.min(1, (performance.now() - t0) / ms), e = ease(k);
+      clip(pt, a + (b - a) * e); if (k < 1) requestAnimationFrame(tick); else done();
+    })(); });
+  }
+  var easeIn = function(k){ return k * k * k; }, easeOut = function(k){ return 1 - Math.pow(1 - k, 3); };
+
+  function header(){
+    var s = SC[here];
+    $('gtitle').innerHTML = '<span class="gdot" style="--g:var(' + s.color + ')"></span><span>' + s.title + '</span>';
+    var last = trips[trips.length - 1];
+    $('back').disabled = !last;
+    $('ret').classList.toggle('on', !!last);
+    if (last) $('retText').textContent = SC[last].title + ' · ' + SC[last].node;
+    var t = $('trail'); t.innerHTML = '';
+    if (last) { var x = document.createElement('span'); x.className = 'chip x'; x.textContent = '◎ ' + SC[last].title + ' › ' + SC[last].node; x.onclick = goBack; t.appendChild(x); t.appendChild(document.createTextNode('>')); }
+    var c = document.createElement('span'); c.className = 'chip cur'; c.textContent = s.node; t.appendChild(c);
+    $('go').textContent = last ? 'Go back through the tunnel' : 'Travel through the tunnel';
+  }
+
+  async function travel(dest, isReturn){
+    if (busy || dest === here) return;
+    busy = true; skip = false; hidePreview(); $('menu').classList.remove('on');
+    var src = SC[here], dst = SC[dest], sp = speed();
+    var d1 = 260 / sp, d2 = 380 / sp, d3 = 320 / sp, hold = $('slow').checked ? 1500 : 0;
+    var label = $('tripLabel');
+    label.innerHTML = '<small>' + (isReturn ? 'Back to' : 'Tunnel to') + '</small>' + dst.title;
+    step(3);
+    if (reduced()) {
+      src.el.style.transition = 'opacity 150ms'; src.el.style.opacity = 0; await wait(150);
+      hide(src.el, true); src.el.style.opacity = ''; src.el.style.transition = '';
+      hide(dst.el, false); dst.el.style.opacity = 0; dst.el.getBoundingClientRect(); dst.el.style.transition = 'opacity 150ms'; dst.el.style.opacity = 1;
+      await wait(150); dst.el.style.transition = '';
+    } else {
+      sizeTube();
+      var p0 = px(src.mouthPt), p1 = px(dst.nodePt);
+      ring.on = true; ring.t0 = performance.now(); ring.from = [p0[0], p0[1]]; ring.to = [p1[0], p1[1]];
+      ring.ca = rgb(css(src.color)); ring.cb = rgb(css(dst.color)); ring.dur = d1 + d2 + hold;
+      clip(src.mouthPt, 0); tube.style.display = 'block'; draw();
+      /* 1. dive: the camera pushes into the ring while the ring opens over the canvas */
+      src.el.style.transformOrigin = pct(src.mouthPt);
+      src.el.style.transition = 'transform ' + d1 + 'ms cubic-bezier(.5,0,.9,.4), opacity ' + d1 + 'ms ease-in';
+      src.el.style.transform = 'scale(2.6)'; src.el.style.opacity = 0.05;
+      await iris(src.mouthPt, 22 * p0[2].width / W, far(src.mouthPt), d1, easeIn);
+      /* 2. in the tunnel: holds only as long as the far graph takes to load */
+      hide(src.el, true); src.el.style.transition = ''; src.el.style.transform = ''; src.el.style.opacity = '';
+      label.classList.add('on');
+      await wait(d2 + hold);
+      /* 3. arrive: the ring closes onto the far node */
+      step(4);
+      hide(dst.el, false); dst.el.style.transformOrigin = pct(dst.nodePt); dst.el.style.transition = 'none'; dst.el.style.transform = 'scale(1.3)';
+      dst.el.getBoundingClientRect();
+      dst.el.style.transition = 'transform ' + d3 + 'ms cubic-bezier(.2,.8,.2,1)'; dst.el.style.transform = 'scale(1)';
+      label.classList.remove('on');
+      await iris(dst.nodePt, far(dst.nodePt), 0, d3, easeOut);
+      ring.on = false; cancelAnimationFrame(raf); tube.style.display = 'none';
+      dst.el.style.transition = ''; dst.el.style.transform = '';
+    }
+    label.classList.remove('on');
+    if (isReturn) trips.pop(); else trips.push(here);
+    here = dest; header();
+    dst.nodeEl.classList.remove('pulse'); dst.nodeEl.getBoundingClientRect(); dst.nodeEl.classList.add('pulse');
+    dst.mouth.classList.remove('glow'); dst.mouth.getBoundingClientRect(); dst.mouth.classList.add('glow');
+    busy = false; skip = false;
+    step(trips.length ? 5 : 2);
+  }
+  function goBack(){ var last = trips[trips.length - 1]; if (last) travel(last, true); }
+  function useMouth(){ var last = trips[trips.length - 1]; var dest = SC[here].to; travel(dest, last === dest); }
+
+  /* preview on hover or keyboard focus */
+  function showPreview(){
+    if (busy) return; var s = SC[here], p = s.pv, el = $('preview');
+    $('pvTo').textContent = '◎ ' + p.to; $('pvTitle').textContent = p.title;
+    $('pvList').innerHTML = p.list.map(function(x){ return '<li>' + x + '</li>'; }).join('');
+    el.style.left = p.at[0] + '%'; el.style.top = p.at[1] + '%'; el.classList.add('on');
+  }
+  function hidePreview(){ $('preview').classList.remove('on'); }
+  ['A', 'B'].forEach(function(k){
+    var m = SC[k].mouth;
+    m.addEventListener('click', useMouth);
+    m.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); useMouth(); } });
+    m.addEventListener('mouseenter', showPreview); m.addEventListener('mouseleave', hidePreview);
+    m.addEventListener('focus', showPreview); m.addEventListener('blur', hidePreview);
+  });
+  $('back').onclick = goBack; $('ret').onclick = goBack; $('go').onclick = function(){ if (trips.length) goBack(); else useMouth(); };
+  document.addEventListener('keydown', function(e){
+    if (busy) { skip = true; return; }
+    if (e.altKey && e.key === 'ArrowLeft') { e.preventDefault(); goBack(); }
+  });
+  stage.addEventListener('pointerdown', function(){ if (busy) skip = true; });
+
+  /* creating a tunnel: context menu, then one picker that searches every graph */
+  var RESULTS = [
+    { g: 'Bookshelf', rows: [{ t: 'Atomic Habits', n: 'Book · 12 notes · linked to Habits, James Clear', ok: true }, { t: 'The Power of Habit', n: 'Book · 4 notes', ok: true }] },
+    { g: 'Research', rows: [{ t: 'Habit loops (theme)', n: 'Under Themes', ok: true }] },
+    { g: 'Work', rows: [{ t: 'Habit tracker idea', n: 'Same graph: use an ordinary link instead', ok: false }] }
+  ];
+  var picked = null;
+  function fillPicker(){
+    var list = $('pkList'); list.innerHTML = ''; picked = null; $('pkDig').disabled = true;
+    $('pkPrev').innerHTML = '<p>Pick a node to see where the tunnel will come out.</p>';
+    RESULTS.forEach(function(grp){
+      var h = document.createElement('div'); h.className = 'pk-g'; h.innerHTML = '<i></i>' + grp.g; list.appendChild(h);
+      grp.rows.forEach(function(row){
+        var b = document.createElement('button'); b.className = 'pk-row'; b.textContent = row.t; b.disabled = !row.ok; b.title = row.ok ? '' : row.n;
+        b.onclick = function(){
+          list.querySelectorAll('.pk-row').forEach(function(x){ x.setAttribute('aria-selected', 'false'); });
+          b.setAttribute('aria-selected', 'true'); picked = { g: grp.g, t: row.t };
+          $('pkPrev').innerHTML = '<div class="to">◎ comes out in ' + grp.g + '</div><h3>' + row.t + '</h3><p>' + row.n + '</p><p>The tunnel shows on both nodes. Either end can remove it.</p>';
+          $('pkDig').disabled = false;
+        };
+        list.appendChild(b);
+      });
+    });
+  }
+  function openMenu(){
+    if (busy) return; if (here !== 'A') return;
+    step(1); var m = $('menu'); m.style.left = '36%'; m.style.top = '47%'; m.classList.add('on');
+  }
+  $('nodeA').addEventListener('contextmenu', function(e){ e.preventDefault(); openMenu(); });
+  $('dig').onclick = async function(){
+    if (busy) return;
+    if (here !== 'A') { await travel('A', trips[trips.length - 1] === 'A'); }
+    openMenu(); setTimeout(function(){ $('menuDig').focus(); }, 50);
+  };
+  $('menuDig').onclick = function(){ $('menu').classList.remove('on'); fillPicker(); $('picker').showModal(); };
+  $('pkCancel').onclick = function(){ $('picker').close(); step(2); };
+  $('pkDig').onclick = function(){
+    $('picker').close(); var m = $('mouthA2'); hide(m, false); m.classList.remove('glow'); m.getBoundingClientRect(); m.classList.add('glow'); step(2);
+  };
+  $('mouthA2').addEventListener('click', function(){ alert('Mock: only the Research tunnel travels. In the product this one would take you to Bookshelf › Atomic Habits.'); });
+  document.addEventListener('click', function(e){ if (!e.target.closest('#menu') && e.target.id !== 'dig') $('menu').classList.remove('on'); });
+
+  $('reset').onclick = function(){
+    if (busy) return; trips = []; here = 'A'; hide(SC.A.el, false); hide(SC.B.el, true); hide($('mouthA2'), true); header(); step(2);
+  };
+  $('theme').onchange = function(){ if (this.value) document.documentElement.setAttribute('data-theme', this.value); else document.documentElement.removeAttribute('data-theme'); };
+  $('rm').onchange = function(){ $('app').classList.toggle('rm', this.checked); };
+  var forced = (location.search.match(/theme=(light|dark)/) || [])[1];   /* tunnel-port.html?theme=light */
+  if (forced) { $('theme').value = forced; $('theme').onchange(); }
+  header();
+})();
+</script>
+</body>
+</html>

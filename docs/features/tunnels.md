@@ -6,6 +6,12 @@ sidebar_label: Tunnels
 
 A tunnel links a node in one of your graphs to a node in another of your graphs. It is not a link inside a graph: it never moves a node and never changes the Tree.
 
+## See it in action
+
+Click **Travel through the tunnel** to take the trip, or **Show how a tunnel is made** to watch one being dug. The graph and node names are made up. [Open it full size](pathname:///diagrams/tunnel-port.html).
+
+<iframe src="/diagrams/tunnel-port.html" title="How a tunnel works: create, see, travel, arrive, come back" loading="lazy" style={{width: '100%', height: '920px', border: 0, borderRadius: '8px'}}></iframe>
+
 ## Dig a tunnel
 
 1. Right-click a node and choose **Dig a tunnel**, or open the node's [Links](./links.md) tab and click **Dig a tunnel**.
