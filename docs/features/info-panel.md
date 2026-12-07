@@ -64,9 +64,4 @@ What to know:
 
 ## The Docs tab
 
-The Docs tab shows a documentation page next to the node.
-
-- **DevDocs:** give the node a link titled **DevDocs** on the [Links](./links.md) tab, and Docs shows that page.
-- **Vault pages:** the Docs tab can also follow a published vault (a documentation site) through your graph: set a starting point on a top node and every node below shows the matching page, deeper as you go deeper. These vault sources are set up for one account and show only for that account's own session. The in-app **Help → FAQ** explains starting points, **Override segment…**, **Unlink from vault** and the "No vault page for … yet" message.
-
-Everything sits on one line at the top of the tab: the source picker, the page's path, a **gear** for the vault settings (starting point, segment, unlink), **Edit**, and **Open in new tab**. When a node is not linked to a vault yet, the settings open by themselves.
+The Docs tab shows a documentation page next to the node. Give the node a link titled **DevDocs** on the [Links](./links.md) tab, and Docs shows that page.
