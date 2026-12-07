@@ -140,11 +140,11 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 <body>
 <div class="wrap">
   <h1>HeadVroom Tunnels: the tunnel port experience (mock)</h1>
-  <p class="sub">Click the violet ring beside the active node to travel. Come back with the Back arrow, the return chip, or the ring on the far side. Graph and node names are invented.</p>
+  <p class="sub">Click the violet ring beside the active node to travel. Come back with the Back arrow, the return chip, or the ring on the far side. All names are invented.</p>
 
   <div class="app" id="app">
     <div class="bar">
-      <button class="ghost" title="Graph library">▤ Library</button>
+      <button class="ghost" title="Go to Plex">▤ Plex</button>
       <button class="ghost" id="back" title="Back (Alt+←)" disabled aria-label="Back">←</button>
       <button class="ghost" id="fwd" title="Forward" disabled aria-label="Forward">→</button>
       <button class="ret" id="ret" title="Go back through the tunnel"><span class="ring"></span><span id="retText"></span></button>
@@ -154,7 +154,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
     <div class="stage" id="stage">
       <!-- Graph A: Work -->
-      <svg class="scene" id="sceneA" viewBox="0 0 1000 560" style="--g:var(--ga);--gglow:var(--ga-glow)" aria-label="Graph: Work">
+      <svg class="scene" id="sceneA" viewBox="0 0 1000 560" style="--g:var(--ga);--gglow:var(--ga-glow)" aria-label="Brain Stem: Work">
         <path class="edge" d="M430 110 C430 170,430 170,430 210"/>
         <path class="edge" d="M430 250 C430 320,200 300,200 370"/>
         <path class="edge" d="M430 250 C430 320,430 320,430 370"/>
@@ -167,14 +167,14 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
         <circle class="gate" cx="430" cy="210" r="4"/><circle class="gate" cx="430" cy="252" r="4"/>
         <circle class="gate" cx="340" cy="231" r="4"/><circle class="gate" cx="520" cy="231" r="4"/>
         <!-- tunnel mouth -->
-        <g class="mouth" id="mouthA" tabindex="0" role="button" aria-label="Tunnel to Customer interviews in graph Research">
+        <g class="mouth" id="mouthA" tabindex="0" role="button" aria-label="Tunnel to Customer interviews in Brain Stem Research">
           <path class="stub" d="M520 222 C580 200,620 180,676 172"/>
           <circle class="hit" cx="700" cy="170" r="40"/>
           <circle class="disc" cx="700" cy="170" r="22"/><path class="rings" transform="translate(678.4 148.4) scale(1.8)" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM2 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM2 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM2 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z"/>
           <text x="732" y="165"><tspan class="g">Research</tspan></text>
           <text x="732" y="182">Customer interviews</text>
         </g>
-        <g class="mouth" id="mouthA2" hidden tabindex="0" role="button" aria-label="Tunnel to Atomic Habits in graph Bookshelf">
+        <g class="mouth" id="mouthA2" hidden tabindex="0" role="button" aria-label="Tunnel to Atomic Habits in Brain Stem Bookshelf">
           <path class="stub" d="M520 240 C580 262,620 280,676 288"/>
           <circle class="hit" cx="700" cy="290" r="36"/>
           <circle class="disc" cx="700" cy="290" r="22"/><path class="rings" transform="translate(678.4 268.4) scale(1.8)" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM2 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM2 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM2 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z"/>
@@ -184,7 +184,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       </svg>
 
       <!-- Graph B: Research -->
-      <svg class="scene" id="sceneB" viewBox="0 0 1000 560" style="--g:var(--gb);--gglow:var(--gb-glow)" aria-label="Graph: Research" hidden>
+      <svg class="scene" id="sceneB" viewBox="0 0 1000 560" style="--g:var(--gb);--gglow:var(--gb-glow)" aria-label="Brain Stem: Research" hidden>
         <path class="edge" d="M500 120 C500 170,500 170,500 210"/>
         <path class="edge" d="M500 252 C500 320,270 300,270 370"/>
         <path class="edge" d="M500 252 C500 320,500 320,500 370"/>
@@ -196,7 +196,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
         <g class="node"><rect x="680" y="370" width="100" height="40" rx="8"/><text x="730" y="390">Themes</text></g>
         <circle class="gate" cx="500" cy="210" r="4"/><circle class="gate" cx="500" cy="252" r="4"/>
         <circle class="gate" cx="385" cy="231" r="4"/><circle class="gate" cx="615" cy="231" r="4"/>
-        <g class="mouth" id="mouthB" tabindex="0" role="button" aria-label="Tunnel back to Launch plan in graph Work">
+        <g class="mouth" id="mouthB" tabindex="0" role="button" aria-label="Tunnel back to Launch plan in Brain Stem Work">
           <path class="stub" d="M385 222 C330 200,300 180,244 172"/>
           <circle class="hit" cx="220" cy="170" r="40"/>
           <circle class="disc" cx="220" cy="170" r="22"/><path class="rings" transform="translate(198.4 148.4) scale(1.8)" d="M2 12a10 10 0 1 0 20 0a10 10 0 1 0 -20 0ZM2 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0ZM2 12a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0ZM2 12a2.4 2.4 0 1 0 4.8 0a2.4 2.4 0 1 0 -4.8 0Z"/>
@@ -215,7 +215,7 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
       </div>
 
       <div class="menu" id="menu">
-        <button>Add child</button><button>Add linked node</button>
+        <button>Add child</button><button>Add node via edge</button>
         <button class="hot" id="menuDig">◎ Dig a tunnel…</button>
         <button>Pin</button><button>Lock from agents</button>
       </div>
@@ -224,9 +224,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     </div>
 
     <div class="steps">
-      <div class="step" data-s="1"><b>1 · Create</b>Right-click a node, “Dig a tunnel”, pick a node in any graph.</div>
-      <div class="step on" data-s="2"><b>2 · See</b>A violet ring beside the node names the far graph and node.</div>
-      <div class="step" data-s="3"><b>3 · Travel</b>Click the ring. You dive in; the far graph's name shows mid-trip.</div>
+      <div class="step" data-s="1"><b>1 · Create</b>Right-click a node, “Dig a tunnel”, pick a node in any Brain Stem.</div>
+      <div class="step on" data-s="2"><b>2 · See</b>A violet ring beside the node names the far Brain Stem and node.</div>
+      <div class="step" data-s="3"><b>3 · Travel</b>Click the ring. You dive in; the far Brain Stem's name shows mid-trip.</div>
       <div class="step" data-s="4"><b>4 · Arrive</b>The ring closes on the far node, already focused.</div>
       <div class="step" data-s="5"><b>5 · Come back</b>Back arrow, return chip, or the ring that leads home.</div>
     </div>
@@ -241,20 +241,20 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
     <label class="opt"><input type="checkbox" id="rm"> Reduced motion</label>
     <label class="opt">Theme <select id="theme"><option value="">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
   </div>
-  <p class="note">What the mock stands for: ring beside node = a tunnel (a link to a node in another graph). Trip = dive (0.26 s) → tunnel (0.38 s, longer only while the far graph loads) → arrive (0.32 s). Any key or click skips it. With reduced motion it is a 0.15 s fade. Each graph keeps its own colour, and the tunnel blends from one to the other, so you can tell where you are heading.</p>
+  <p class="note">What the mock stands for: ring beside node = a tunnel (it joins a node to one in another Brain Stem). Trip = dive (0.26 s) → tunnel (0.38 s, longer only while the far Brain Stem loads) → arrive (0.32 s). Any key or click skips it. With reduced motion it is a 0.15 s fade. Each Brain Stem keeps its own colour, and the tunnel blends from one to the other, so you can tell where you are heading.</p>
 </div>
 
 <dialog id="picker">
   <div class="pk-head">
     <div class="from">Tunnel from <b>Launch plan</b> · Work</div>
-    <input id="pkQ" value="habits" aria-label="Search every graph">
+    <input id="pkQ" value="habits" aria-label="Search every Brain Stem">
   </div>
   <div class="pk-body">
     <div class="pk-list" id="pkList"></div>
     <div class="pk-prev" id="pkPrev"></div>
   </div>
   <div class="pk-foot">
-    <span>Searches every graph you own. Only you see tunnels.</span>
+    <span>Searches every Brain Stem you own. Only you see tunnels.</span>
     <span><button class="btn" id="pkCancel">Cancel</button> <button class="btn primary" id="pkDig" disabled>Dig tunnel</button></span>
   </div>
 </dialog>
@@ -401,9 +401,9 @@ dialog::backdrop{background:rgba(0,0,0,.45)}
 
   /* creating a tunnel: context menu, then one picker that searches every graph */
   var RESULTS = [
-    { g: 'Bookshelf', rows: [{ t: 'Atomic Habits', n: 'Book · 12 notes · linked to Habits, James Clear', ok: true }, { t: 'The Power of Habit', n: 'Book · 4 notes', ok: true }] },
+    { g: 'Bookshelf', rows: [{ t: 'Atomic Habits', n: 'Book · 12 notes · edges to Habits, James Clear', ok: true }, { t: 'The Power of Habit', n: 'Book · 4 notes', ok: true }] },
     { g: 'Research', rows: [{ t: 'Habit loops (theme)', n: 'Under Themes', ok: true }] },
-    { g: 'Work', rows: [{ t: 'Habit tracker idea', n: 'Same graph: use an ordinary link instead', ok: false }] }
+    { g: 'Work', rows: [{ t: 'Habit tracker idea', n: 'Same Brain Stem: use an edge instead', ok: false }] }
   ];
   var picked = null;
   function fillPicker(){

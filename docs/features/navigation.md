@@ -46,7 +46,7 @@ The strip along the bottom edge of the Brain Stem is the **trail**: the last **2
 - Visiting a node again **moves it to the right end**; it never shows twice.
 - Click any chip to go back to that node in **one click**.
 - A long trail scrolls sideways.
-- Each Brain Stem keeps its own trail in this browser, so it is still there after a reload. Opening a Brain Stem lands on its stem node, which moves to the right end.
+- Each Brain Stem keeps its own trail in this browser, so it is still there after a reload. Opening a Brain Stem lands on its root node, which moves to the right end.
 
 ## Help and Settings
 

@@ -75,7 +75,7 @@ You can let go anywhere over the other node; you do not have to hit its gate.
 
 ### Naming an edge {#naming-a-link}
 
-Right-click an edge to give it a name. A name field sits at the top of its menu; see [Types & Tags → Named edges](./types-tags.md#named-links).
+Right-click an edge to give it a name. A **Name this edge** field sits at the top of its menu; see [Types & Tags → Named edges](./types-tags.md#named-links).
 
 ### Selecting an edge {#selecting-a-link}
 

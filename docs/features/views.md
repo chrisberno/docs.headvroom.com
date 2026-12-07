@@ -21,14 +21,14 @@ Each Brain Stem **remembers its last view in this browser**. A Brain Stem you ha
 
 ## Tree
 
-The Brain Stem as an outline, starting at the **stem node**. Any node with no parent of its own is listed after the stem.
+The Brain Stem as an outline, starting at the **root node**. Any node with no parent of its own is listed after the root node.
 
 - **What makes the outline:** parent–child edges only. Lateral edges do not.
 - **Order:** children A to Z; capitals and accents are ignored (*Éclair* sorts between *Beta* and *Gamma*).
 - **Several parents:** a node with more than one parent is listed under **each** parent, with a small merge mark.
-- **What is open:** the stem's children, plus the branch down to the node you are on, whose row is highlighted.
+- **What is open:** the root node's children, plus the branch down to the node you are on, whose row is highlighted.
 - **Open or close a row:** click the arrow beside it.
-- **Go to a node:** click its row. It joins the trail and Back returns you. The outline stays rooted at the stem.
+- **Go to a node:** click its row. It joins the trail and Back returns you. The outline stays rooted at the root node.
 - **Keys** (once a row has keyboard focus): `↑` / `↓` move, `→` opens a row (or steps into it), `←` closes it (or steps up to its parent), `Enter` goes to the node.
 
 The Tree is for reading and moving around. Rename nodes or change their edges in the Map or the Info Panel.

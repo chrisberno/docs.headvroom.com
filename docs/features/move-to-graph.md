@@ -29,7 +29,7 @@ It lands as a **child** of the node you picked. **Cancel**, **×**, **Esc** or a
 
 ## When a move is refused
 
-- A Brain Stem's **stem node** cannot be moved as a branch: move the whole Brain Stem from its card in the Plex instead.
+- A Brain Stem's **root node** cannot be moved as a branch: move the whole Brain Stem from its card in the Plex instead.
 - A branch cannot go under **one of its own nodes**.
 - Your **Prime** cannot be moved (set another Brain Stem as the Prime first), and a Brain Stem cannot be moved **into itself**.
 

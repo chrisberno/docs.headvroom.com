@@ -57,7 +57,7 @@ On the **Notes** tab, click **Markdown** at the top right.
 
 ## Named edges {#named-links}
 
-**Right-click an edge.** A name field sits at the top of its menu.
+**Right-click an edge.** A **Name this edge** field sits at the top of its menu.
 
 - Type up to **40 characters** and press `Enter`. `Esc` cancels. Clear the field and press `Enter` to remove the name.
 - Names **always show** on the map, beside their edge and **clear of nodes and of other names**. They appear a moment after the map settles.

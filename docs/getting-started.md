@@ -26,13 +26,13 @@ When you log in, you land on the **[Plex](features/library)**: every Brain Stem 
 
 ### Create Your First Node
 
-A new Brain Stem opens on its **stem node**, the first node of the Brain Stem.
+A new Brain Stem opens on its **root node**, the first node of the Brain Stem.
 
 1. Press `/` (or click the **Search/Create** box at the top left)
 2. Type a name for the new node
 3. Click **Create Child**
 
-The new node is made under the stem. Click it to go to it.
+The new node is made under the root node. Click it to go to it.
 
 ### Connect Two Nodes
 

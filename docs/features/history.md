@@ -16,7 +16,7 @@ Open a node and pick **History**, the last tab of the Info Panel. A switch at th
 - **This node**: the node's own versions, and the edges to other nodes it gained or lost.
 - **This Brain Stem**: every change in the Brain Stem you are on.
 
-Each entry says **who** made the change, **when**, and **what changed**, as chips: **Title**, **Notes**, **Links**, **Tags**. "Links" covers both the web links in a node's Links tab and the links between nodes on the Brain Stem.
+Each entry says **who** made the change, **when**, and **what changed**, as chips: **Title**, **Notes**, **Links**, **Edges**, **Tags**. **Links** are the web links in a node's Links tab; **Edges** are the edges between nodes on the Brain Stem.
 
 ## Who made a change
 
@@ -34,7 +34,7 @@ In **History → This node**, versions are listed newest first.
 
 - **Grouped typing:** the note saves as you type, so edits by the same person within 5 minutes show as one entry. **N edits** opens them.
 - **Preview** shows that version's name and note, read-only.
-- **Put back** makes the node's name, note, web links and tags match that version at once. There is no confirm. The canvas and Notes show it straight away. Links to other nodes are not changed (use **Restore link** for those).
+- **Put back** makes the node's name, note, web links and tags match that version at once. There is no confirm. The canvas and Notes show it straight away. Edges to other nodes are not changed (use **Restore edge** for those).
 - The put-back is itself a new version (**Restored by You**), so you can undo it the same way.
 - The newest entry is the node as it is now, so it has no Put back.
 
@@ -52,14 +52,14 @@ In **History → This node**, versions are listed newest first.
 1. For **10 seconds**, a bar at the bottom of the Brain Stem says *Deleted "name"* with **Undo**. Undo brings the node back with its edges and its GitHub link.
 2. After that, open any node, go to **History → This Brain Stem**, and press **Restore** on the *Deleted* entry. A node an agent deleted comes back the same way.
 
-A link to a node that is **also deleted** cannot come back yet; the message names it. Restore that other node too, and the link returns with it.
+An edge to a node that is **also deleted** cannot come back yet; the message names it. Restore that other node too, and the edge returns with it.
 
 ## Bring back a single edge {#bring-back-a-single-link}
 
 An edge removed on its own shows as *Removed edge …* in History (This node or This Brain Stem), with **Restore edge**. It comes back with the same ends, type and settings.
 
 - It is refused while the edge is already there, while a node at either end is deleted, or when **Move to Brain Stem** has left its two ends in different Brain Stems. The message says which.
-- Links removed together with a deleted node come back when you restore that node, so they have no button of their own.
+- Edges removed together with a deleted node come back when you restore that node, so they have no button of their own.
 
 ## What History cannot do yet
 
