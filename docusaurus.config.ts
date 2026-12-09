@@ -111,6 +111,10 @@ const config: Config = {
               label: 'Agents Guide',
               to: '/agents',
             },
+            {
+              label: 'Field Guide (PDF)',
+              href: 'pathname:///field-guide.pdf',
+            },
           ],
         },
         {
