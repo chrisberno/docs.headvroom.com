@@ -35,7 +35,6 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           routeBasePath: '/', // Serve docs at root
-          editUrl: 'https://github.com/chrisberno/headvroom/tree/main/docs/docs.headvroom.com/',
         },
         blog: false, // Disable blog
         theme: {
@@ -67,11 +66,6 @@ const config: Config = {
         {
           href: 'https://headvroom.com',
           label: 'App',
-          position: 'right',
-        },
-        {
-          href: 'https://github.com/chrisberno/headvroom',
-          label: 'GitHub',
           position: 'right',
         },
       ],
