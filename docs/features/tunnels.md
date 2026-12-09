@@ -33,9 +33,19 @@ Two nodes have at most one tunnel.
 
 - Click a ring, or focus it and press **Enter**. The far Brain Stem opens on the far node.
 - **Cmd-click** (Ctrl-click on Windows) opens it in a new tab.
-- A chip in the header takes you back to the node you left; **×** hides it.
 - **Back** and **Forward** also cross between Brain Stems.
 - Every node has an address, `/graph/{graph}?node={node}`, that you can copy and open.
+
+## Tunnel Vision
+
+A tunnel is a short visit to research or reference, then back to the work you left. After a trip you are in **Tunnel Vision**, so the visit looks like one:
+
+- A faint violet fade comes in from every edge of the canvas, drawing your eye to the node you landed on, and a small **Tunnel Vision** label sits in the top-left corner.
+- Under it, the **Original** box shows the Brain Stem you came from, centred on the node you left. Click it to go back.
+- **Return to …** at the bottom of the canvas, and the chip in the header, also take you straight back to the node you left.
+- **×** on the Original box ends the visit: you simply stay in this Brain Stem, and Back still works.
+- Moving around the far Brain Stem, or switching between Map, Tree and Cards, keeps Tunnel Vision. Opening another Brain Stem from the Plex, a search or a link ends it. A trip from inside Tunnel Vision makes the Brain Stem you are in the new Original.
+- On a phone the Original box is a small chip. Reloading the page ends Tunnel Vision.
 
 ## The trip
 

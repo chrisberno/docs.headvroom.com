@@ -10,6 +10,20 @@ What changed in HeadVroom, and when. Newest first. Each date is the day the chan
 
 ---
 
+## 2026-12-09 · Tunnel Vision; the Field Guide {#2026-12-09}
+
+{/* Sprint HV-V (vocabulary and Tunnel Vision). Sprint doc: vault portfolio/headvroom/technical/dev-logs/261207-hv-V-vocabulary-tunnel-vision.md. */}
+
+- After a tunnel trip you are in **Tunnel Vision**: a faint violet fade from every edge draws your eye to the node you landed on, a small **Original** box shows the Brain Stem you came from, and a **Return to …** button at the bottom takes you straight back. **×** on the Original box ends the visit and keeps you where you are. See [Tunnels](features/tunnels.md#tunnel-vision). It first shipped on 2026-12-07 as "Tunnel View".
+- **The Field Guide:** six printable pages on the Plex, Brain Stems, nodes, tunnels and agents. <a href="/field-guide.pdf" target="_blank">Download it (PDF)</a>, or open it from the **?** menu in the app.
+
+## 2026-12-07 · The Plex names itself; Prime gets a crown; faster tunnel trips {#2026-12-07-walk}
+
+- The Plex shows its name at the top, so you always know where you are.
+- **Set as prime** and the **Prime** badge wear a crown, so they no longer look like **Favorites** (which keep the star).
+- The in-app FAQ answers "What is the Prime?" and "When should I use a tunnel?".
+- Tunnel trips are faster: hovering a tunnel's ring loads the far Brain Stem, so a click lands almost at once. If the connection drops mid-trip you stay where you were, with a message.
+
 ## 2026-12-07 · New words: Plex, Brain Stem, Edge, Prime {#2026-12-07-new-words}
 
 HeadVroom now uses its own words. Nothing else changed: **your links, shares, embeds and tunnels keep working; no address changed.** See the [Glossary](glossary.md).
