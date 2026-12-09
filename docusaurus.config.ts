@@ -124,10 +124,6 @@ const config: Config = {
               label: 'Headvroom App',
               href: 'https://headvroom.com',
             },
-            {
-              label: 'GitHub',
-              href: 'https://github.com/chrisberno/headvroom',
-            },
           ],
         },
       ],
